@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:votestrategy/constant/design_const.dart';
+import 'package:votestrategy/generic_widgets/image/app_asset_image.dart';
 import 'package:votestrategy/routing/app_navigator.dart';
 import 'package:votestrategy/routing/app_route_names.dart';
+import 'package:votestrategy/services/app_images.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -22,11 +24,14 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: DesignConst.kPrimaryColor,
+      backgroundColor: Colors.white,
       body: Center(
-        child: Text(
-          'Vote Strategy Application',
-          style: TextStyle(color: DesignConst.kLighyTextColor),
+        child: ListTile(
+          leading: AppAssetImage(imagePath: AppImages.appLogo),
+          title: Text(
+            'Vote Strategy Application',
+            style: TextStyle(color: DesignConst.kDarkTextColor),
+          ),
         ),
       ),
     );

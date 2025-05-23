@@ -29,7 +29,7 @@ class DataConst {
   static const double kBorderHighThickness = 2;
   static const double kNormalBorderRadius = 18;
   static const double kHighBorderRadius = 12;
-  static const double kLowBorderRadius = 8;
+  static const double kLowBorderRadius = 10;
   static const double kAcceptDeclineBorederRadius = 8;
   static const double kHistoryBorederRadius = 8;
 

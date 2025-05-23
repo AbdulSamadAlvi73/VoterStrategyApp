@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:votestrategy/screens/auth_screen/signin_screen.dart';
 import 'package:votestrategy/screens/auth_screen/signup_screen.dart';
-import 'package:votestrategy/screens/bottom_nav_screen.dart';
-import 'package:votestrategy/screens/main_screens/home_screen.dart';
+import 'package:votestrategy/screens/main_screens/main_screen.dart';
+import 'package:votestrategy/screens/main_screens/home_screen/home_screen.dart';
+import 'package:votestrategy/screens/main_screens/setting_screen/setting_screen.dart';
 import 'package:votestrategy/screens/splash_screen.dart';
 import 'app_route_names.dart';
 
@@ -18,8 +19,10 @@ class RouteGenerator {
         return _screenRoute(screen: SigninScreen());
       case AppRoutesNames.homeScreen:
         return _screenRoute(screen: HomeScreen());
-      case AppRoutesNames.bottomNavBarScreen:
-        return _screenRoute(screen: BottomNavScreen());
+      case AppRoutesNames.mainScreen:
+        return _screenRoute(screen: MainScreen());
+      case AppRoutesNames.settingScreen:
+        return _screenRoute(screen: SettingScreen());
       default:
         return _errorRoute();
     }

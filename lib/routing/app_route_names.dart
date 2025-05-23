@@ -4,5 +4,7 @@ class AppRoutesNames {
   static const homeScreen = '/homeScreen';
   static const signupScreen = '/signupScreen';
   static const signinScreen = '/signinScreen';
-  static const bottomNavBarScreen = '/bottomNavBarScreen';
+  static const mainScreen = '/mainScreen';
+  static const settingScreen = '/settinScreen';
+
 }

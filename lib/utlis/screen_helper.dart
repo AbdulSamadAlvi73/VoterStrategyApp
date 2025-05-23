@@ -8,6 +8,10 @@ class ScreenHelper {
         MediaQuery.of(context).padding.bottom;
   }
 
+  static double getScreenCompleteHeight(BuildContext context) {
+    return MediaQuery.sizeOf(context).height;
+  }
+
   static double getScreenWidth(BuildContext context) {
     return MediaQuery.sizeOf(context).width;
   }

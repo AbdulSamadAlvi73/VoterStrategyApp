@@ -72,10 +72,10 @@ class AppTheme {
           color: DesignConst.kDarkTextColor,
         ),
         labelSmall: GoogleFonts.poppins(
-          fontSize: 12,
-          fontWeight: FontWeight.w400,
-          color: DesignConst.kDarkTextColor,
-          letterSpacing: 0.6,
+          fontSize: 8,
+          fontWeight: FontWeight.w700,
+          color: DesignConst.kGreyTextColor,
+          letterSpacing: 0.5,
         ),
         labelMedium: GoogleFonts.poppins(
           fontSize: 16,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class BottomNavScreen extends StatelessWidget {
-  const BottomNavScreen({super.key});
+class CanvassScreen extends StatelessWidget {
+  const CanvassScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

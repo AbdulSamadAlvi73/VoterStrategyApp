@@ -11,7 +11,7 @@ typedef TextFieldOnTapCallBack = void Function();
 typedef TextFieldOnEditingCallBack = void Function();
 typedef TextFieldOnTapOutSideCallBack = void Function(PointerDownEvent a);
 
-class CustomTextField extends StatelessWidget {
+class CustomTextField extends StatefulWidget {
   final int? maxLines;
   final String hint;
   final VoidCallback? buttonOnTap;
@@ -46,6 +46,7 @@ class CustomTextField extends StatelessWidget {
   final bool showErrorBorder;
   final bool showFocusedBorder;
   final bool isRequired;
+  final bool showShadow;
   final EdgeInsetsGeometry? contentPadding;
   final BoxConstraints? prefixBoxConstraints;
 
@@ -64,6 +65,7 @@ class CustomTextField extends StatelessWidget {
     this.isEmail = false,
     this.isPhoneNumber = false,
     this.autoFocus = false,
+    this.showShadow = false,
     this.countryCode = "+1",
     this.isPassword = false,
     this.isConfirmPassword = false,
@@ -89,150 +91,203 @@ class CustomTextField extends StatelessWidget {
     this.border,
   });
 
+  @override
+  State<CustomTextField> createState() => _CustomTextFieldState();
+}
+
+class _CustomTextFieldState extends State<CustomTextField> {
+  bool isPasswordVisible = false;
   InputBorder _errorBorder(BuildContext context) {
     return OutlineInputBorder(
       borderSide: BorderSide(
-          color: DesignConst.kTextFieldErrorColor,
-          width: DataConst.kBorderHighThickness - 1),
+        color: DesignConst.kTextFieldErrorColor,
+        width: DataConst.kBorderHighThickness - 1,
+      ),
     );
   }
 
   InputBorder _focusBorder(BuildContext context) {
     return UnderlineInputBorder(
-      borderSide: BorderSide(
-        color: DesignConst.kTextFieldBorderColor
-      ),
-      borderRadius: BorderRadius.circular(DataConst.kHighBorderRadius)
+      borderSide: BorderSide(color: DesignConst.kTextFieldBorderColor),
+      borderRadius: BorderRadius.circular(DataConst.kHighBorderRadius),
     );
   }
 
   InputBorder _border(BuildContext context) {
     return UnderlineInputBorder(
-      borderSide: BorderSide(
-        color: DesignConst.kTextFieldBorderColor
-      ),
-      borderRadius: BorderRadius.circular(DataConst.kHighBorderRadius)
+      borderSide: BorderSide(color: DesignConst.kTextFieldBorderColor),
+      borderRadius: BorderRadius.circular(DataConst.kHighBorderRadius),
     );
+  }
+
+  IconButton _showPassword() {
+    if (isPasswordVisible) {
+      return IconButton(
+          onPressed: () {
+            setState(() {
+              isPasswordVisible = !isPasswordVisible;
+            });
+          },
+          icon: Icon(Icons.visibility),
+        );
+    }
+    return  IconButton(
+          onPressed: () {
+            setState(() {
+              isPasswordVisible = !isPasswordVisible;
+            });
+          },
+          icon: Icon(Icons.visibility_off),
+        );
   }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        if (label != null)
+        if (widget.label != null)
           TextFieldLabel(
-            label: label!,
-            isRequired: isRequired,
-            buttonOnTap: buttonOnTap,
-            buttonText: buttonText,
+            label: widget.label!,
+            isRequired: widget.isRequired,
+            buttonOnTap: widget.buttonOnTap,
+            buttonText: widget.buttonText,
           ),
         SizedBox(
-          child: TextFormField(
-            inputFormatters: inputFormatters,
-            autofocus: autoFocus,
-            onTap: onTapCallBack,
-            onEditingComplete: onEditingCallBack,
-            onTapOutside: onTapOutsideCallBack,
-            onFieldSubmitted: onFieldSubmittedCallBack,
-            textInputAction: action,
-            cursorColor: Colors.grey,
-            validator: (value) {
-              if (isValidate) {
-                if (value == null || value.trim().isEmpty) {
-                  return validationText;
-                } else if (isEmail && value.trim().isNotEmpty) {
-                  final RegExp regex = RegExp(
-                    r'^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,}$',
-                    caseSensitive: false,
-                    multiLine: false,
-                  );
-                  if (!regex.hasMatch(value.trim())) {
-                    return 'Invalid email';
-                  }
-                } else if (isPassword && value.trim().isNotEmpty) {
-                  // Check for at least one uppercase letter
-                  final upperCaseRegex = RegExp(r'[A-Z]');
-                  final lowerCaseRegex = RegExp(r'[a-z]');
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(10),
+              boxShadow:
+                  widget.showShadow
+                      ? [
+                        BoxShadow(
+                          color: Color(
+                            0x40000000,
+                          ), // #00000040 in Flutter (hex with opacity)
+                          offset: Offset(0, 2), // 0px right, 2px down
+                          blurRadius: 0.8, // blur radius
+                          spreadRadius: 0, // no spread
+                        ),
+                      ]
+                      : [],
+            ),
+            child: TextFormField(
+              inputFormatters: widget.inputFormatters,
+              autofocus: widget.autoFocus,
+              onTap: widget.onTapCallBack,
+              onEditingComplete: widget.onEditingCallBack,
+              onTapOutside: widget.onTapOutsideCallBack,
+              onFieldSubmitted: widget.onFieldSubmittedCallBack,
+              textInputAction: widget.action,
+              cursorColor: Colors.grey,
+              validator: (value) {
+                if (widget.isValidate) {
+                  if (value == null || value.trim().isEmpty) {
+                    return widget.validationText;
+                  } else if (widget.isEmail && value.trim().isNotEmpty) {
+                    final RegExp regex = RegExp(
+                      r'^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,}$',
+                      caseSensitive: false,
+                      multiLine: false,
+                    );
+                    if (!regex.hasMatch(value.trim())) {
+                      return 'Invalid email';
+                    }
+                  } else if (widget.isPassword && value.trim().isNotEmpty) {
+                    // Check for at least one uppercase letter
+                    final upperCaseRegex = RegExp(r'[A-Z]');
+                    final lowerCaseRegex = RegExp(r'[a-z]');
 
-                  // Check for at least one special character (non-alphanumeric)
-                  final specialCharacterRegex =
-                      RegExp(r'[!@#\$%^&*(),.?":{}|<>]');
-                  // Check for at least one digit
-                  final digitRegex = RegExp(r'[0-9]');
+                    // Check for at least one special character (non-alphanumeric)
+                    final specialCharacterRegex = RegExp(
+                      r'[!@#\$%^&*(),.?":{}|<>]',
+                    );
+                    // Check for at least one digit
+                    final digitRegex = RegExp(r'[0-9]');
 
-                  if (value.trim().length < 6) {
-                    return 'Password minimum length is 6';
-                  } else if (!upperCaseRegex.hasMatch(value.trim())) {
-                    return 'Password must have at least one uppercase';
-                  } else if (!lowerCaseRegex.hasMatch(value.trim())) {
-                    return 'Password must have at least one lowercase';
-                  } else if (!specialCharacterRegex.hasMatch(value.trim())) {
-                    return 'Password must have at least one special character';
-                  } else if (!digitRegex.hasMatch(value.trim())) {
-                    return 'Password must have at least one number';
+                    if (value.trim().length < 6) {
+                      return 'Password minimum length is 6';
+                    } else if (!upperCaseRegex.hasMatch(value.trim())) {
+                      return 'Password must have at least one uppercase';
+                    } else if (!lowerCaseRegex.hasMatch(value.trim())) {
+                      return 'Password must have at least one lowercase';
+                    } else if (!specialCharacterRegex.hasMatch(value.trim())) {
+                      return 'Password must have at least one special character';
+                    } else if (!digitRegex.hasMatch(value.trim())) {
+                      return 'Password must have at least one number';
+                    }
+                  } else if (widget.isPhoneNumber && value.trim().isNotEmpty) {
+                    final RegExp numberRegExp = RegExp(r'^[0-9]*$');
+                    if (!numberRegExp.hasMatch(value.trim())) {
+                      return 'Invalid phone number';
+                    } else if (widget.countryCode == "+1") {
+                      if (value.trim().length != 11) {
+                        return 'Phone number length must be 11';
+                      }
+                    } else if (widget.countryCode == "+92") {
+                      if (value.trim().length != 10) {
+                        return 'Phone number length must be 10';
+                      }
+                    } else if (widget.countryCode == "+966") {
+                      if (value.trim().length != 7) {
+                        return 'Phone number length must be 7';
+                      }
+                    }
                   }
-                } else if (isPhoneNumber && value.trim().isNotEmpty) {
-                  final RegExp numberRegExp = RegExp(r'^[0-9]*$');
-                  if (!numberRegExp.hasMatch(value.trim())) {
-                    return 'Invalid phone number';
-                  } else if (countryCode == "+1") {
-                    if (value.trim().length != 11) {
-                      return 'Phone number length must be 11';
-                    }
-                  } else if (countryCode == "+92") {
-                    if (value.trim().length != 10) {
-                      return 'Phone number length must be 10';
-                    }
-                  } else if (countryCode == "+966") {
-                    if (value.trim().length != 7) {
-                      return 'Phone number length must be 7';
-                    }
-                  }
+                  return null;
                 }
                 return null;
-              }
-              return null;
-            },
-            maxLines: maxLines,
-            showCursor: isShowCursor,
-            autocorrect: false,
-            controller: textEditingController,
-            readOnly: isReadOnly,
-            obscureText: isSecure,
-            keyboardType: textInputType,
-            style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                      color: DesignConst.kDarkTextColor,
-                    ),
-            decoration: InputDecoration(
-              counterText: '',
-              isDense: false,
-              filled: fillColorWhite,
-              prefix: Padding(
-                      padding: EdgeInsets.only(left: prefixPadding),
-                    ),
-              fillColor: fillColorWhite
-                  ? 
-                  DesignConst.kTextFieldBorderColor
-                  : 
-                  Colors.white,
-              contentPadding: contentPadding,
-              border: border ?? _border(context),
-              focusedErrorBorder: border ?? _focusBorder(context),
-              focusedBorder: border?? _focusBorder(context),
-              errorBorder: border ?? _errorBorder(context),
-              enabledBorder: border?? _border(context),
-              hintText: hint,
-              errorStyle: Theme.of(context).textTheme.labelSmall!.copyWith(
-                  color: DesignConst.kTextFieldErrorColor, letterSpacing: 0.6),
-              errorMaxLines: 1,
-              hintStyle: Theme.of(context).textTheme.displaySmall!.copyWith(
-                    color: DesignConst.kDarkTextColor,
-                  ),
-              prefixIcon: prefixIcon,
-              prefixIconConstraints: prefixBoxConstraints,
-              suffixIcon: suffixIcon,
+              },
+              maxLines: widget.maxLines,
+              showCursor: widget.isShowCursor,
+              textAlignVertical: widget.isPassword ? TextAlignVertical.center : null,
+              autocorrect: false,
+              controller: widget.textEditingController,
+              readOnly: widget.isReadOnly,
+              obscureText: widget.isPassword ? !isPasswordVisible : widget.isSecure,
+              keyboardType: widget.textInputType,
+              style: Theme.of(context).textTheme.displaySmall!.copyWith(
+                color: DesignConst.kDarkTextColor,
+              ),
+              decoration: InputDecoration(
+                counterText: '',
+                isDense: false,
+                filled: widget.fillColorWhite,
+                prefix: Padding(
+                  padding: EdgeInsets.only(left: widget.prefixPadding),
+                ),
+                fillColor:
+                    widget.fillColorWhite
+                        ? DesignConst.kTextFieldBorderColor
+                        : Colors.white,
+                contentPadding: widget.contentPadding,
+                border: widget.border ?? _border(context),
+                focusedErrorBorder: widget.border ?? _focusBorder(context),
+                focusedBorder: widget.border ?? _focusBorder(context),
+                errorBorder: widget.border ?? _errorBorder(context),
+                enabledBorder: widget.border ?? _border(context),
+                hintText: widget.hint,
+                errorStyle: Theme.of(context).textTheme.labelSmall!.copyWith(
+                  color: DesignConst.kTextFieldErrorColor,
+                  letterSpacing: 0.6,
+                ),
+                errorMaxLines: 1,
+                hintStyle: Theme.of(context).textTheme.displaySmall!.copyWith(
+                  color: DesignConst.kDarkTextColor,
+                ),
+                prefixIcon: widget.prefixIcon,
+                prefixIconConstraints: widget.prefixBoxConstraints,
+                suffixIcon:
+                    widget.isPassword
+                        ? _showPassword()
+                        : widget.suffixIcon,
+              ),
+              onChanged:
+                  (text) =>
+                      widget.onChanged == null
+                          ? () {}
+                          : widget.onChanged!(text),
             ),
-            onChanged: (text) => onChanged == null ? () {} : onChanged!(text),
           ),
         ),
       ],
