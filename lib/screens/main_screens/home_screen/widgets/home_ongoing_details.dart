@@ -6,8 +6,8 @@ import 'package:votestrategy/services/app_images.dart';
 import 'package:votestrategy/utlis/helper_widgets/add_height.dart';
 import 'package:votestrategy/utlis/screen_helper.dart';
 
-class OngoingDetails extends StatelessWidget {
-  const OngoingDetails({super.key});
+class HomeOngoingDetails extends StatelessWidget {
+  const HomeOngoingDetails({super.key});
 
   @override
   Widget build(BuildContext context) {

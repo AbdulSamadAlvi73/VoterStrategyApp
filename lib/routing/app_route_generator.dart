@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:votestrategy/screens/auth_screen/signin_screen.dart';
 import 'package:votestrategy/screens/auth_screen/signup_screen.dart';
+import 'package:votestrategy/screens/main_screens/canvass_screen/widget/canvass_progess/canvass_progress_screen.dart';
 import 'package:votestrategy/screens/main_screens/main_screen.dart';
 import 'package:votestrategy/screens/main_screens/home_screen/home_screen.dart';
+import 'package:votestrategy/screens/main_screens/metting_screen/widgets/create_meeting_screen.dart';
 import 'package:votestrategy/screens/main_screens/setting_screen/setting_screen.dart';
 import 'package:votestrategy/screens/splash_screen.dart';
 import 'app_route_names.dart';
@@ -23,6 +25,10 @@ class RouteGenerator {
         return _screenRoute(screen: MainScreen());
       case AppRoutesNames.settingScreen:
         return _screenRoute(screen: SettingScreen());
+      case AppRoutesNames.createMeetingScreen:
+        return _screenRoute(screen: CreateMeetingScreen());
+      case AppRoutesNames.canvassProgessScreen:
+        return _screenRoute(screen: CanvassProgressScreen());
       default:
         return _errorRoute();
     }

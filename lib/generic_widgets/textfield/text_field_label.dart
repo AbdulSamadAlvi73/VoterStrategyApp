@@ -8,16 +8,17 @@ class TextFieldLabel extends StatelessWidget {
   final bool isRequired;
   final String? buttonText;
   final VoidCallback? buttonOnTap;
+  final TextStyle? style;
   const TextFieldLabel(
       {super.key,
       required this.label,
       this.isRequired = false,
       this.buttonText,
-      this.buttonOnTap});
+      this.buttonOnTap, 
+      this.style});
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = Theme.of(context).textTheme.labelMedium;
     return Column(
       children: [
         Row(
@@ -30,13 +31,13 @@ class TextFieldLabel extends StatelessWidget {
                   TextSpan(
                     text: label,
                     style: 
-                    Theme.of(context).textTheme.labelMedium
+                    style ?? Theme.of(context).textTheme.labelMedium,
                     
                   ),
                   if (isRequired)
                     TextSpan(
                       text: ' *',
-                      style: textStyle!.copyWith(
+                      style:  Theme.of(context).textTheme.labelMedium!.copyWith(
                         color: DesignConst.kPrimaryColor,
                       ),
                     ),

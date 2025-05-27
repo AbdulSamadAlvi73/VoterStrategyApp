@@ -7,11 +7,17 @@ class CustomButton extends StatefulWidget {
   String title;
   Color color;
   VoidCallback onTap;
+  bool isCancle;
+  double setWidth;
+  TextStyle? style;
   CustomButton({
     super.key,
     required this.title,
+    this.style,
+    this.isCancle = false,
+    this.setWidth = 0.85,
     this.color = DesignConst.kPrimaryColor,
-    required this.onTap
+    required this.onTap,
   });
 
   @override
@@ -22,27 +28,40 @@ class _CustomButtonState extends State<CustomButton> {
   bool _isPressed = false;
   @override
   Widget build(BuildContext context) {
-    double height = ScreenHelper.getScreenHeight(context);
     double width = ScreenHelper.getScreenWidth(context);
 
     return GestureDetector(
       onTap: widget.onTap,
       onTapDown: (_) => setState(() => _isPressed = true),
-        onTapUp: (_) => setState(() => _isPressed = false),
-        onTapCancel: () => setState(() => _isPressed = false),
+      onTapUp: (_) => setState(() => _isPressed = false),
+      onTapCancel: () => setState(() => _isPressed = false),
       child: AnimatedContainer(
         duration: Duration(milliseconds: 100),
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsets.all(10),
         height: 45,
-        width: width * 0.85,
-        child: Center(
-          child: Text(widget.title, style: Theme.of(context).textTheme.displayMedium!.copyWith(
-            color: DesignConst.kLighyTextColor,
-          ),),
-        ),
+        width: width * widget.setWidth,
         decoration: BoxDecoration(
-          color: !_isPressed ? DesignConst.kPrimaryColor : DesignConst.kPrimaryColor.withOpacity(0.9) ,
+          color:
+              widget.isCancle
+              ? Colors.transparent
+              : !_isPressed
+              ? widget.color
+              : widget.color.withOpacity(0.9),
+              border: Border.all(
+                color: widget.color,
+                width: 1,
+              ),
           borderRadius: BorderRadius.circular(DataConst.kLowBorderRadius),
+        ),
+        child: Center(
+          child: Text(
+            widget.title,
+            style:
+                widget.style ??
+                Theme.of(context).textTheme.displayMedium!.copyWith(
+                  color: DesignConst.kLighyTextColor,
+                ),
+          ),
         ),
       ),
     );

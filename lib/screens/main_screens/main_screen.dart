@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:votestrategy/generic_widgets/image/app_asset_image.dart';
 import 'package:votestrategy/screens/main_screens/canvass_screen/canvass_screen.dart';
+import 'package:votestrategy/screens/main_screens/communication_screen/communication_screen.dart';
+import 'package:votestrategy/screens/main_screens/communication_screen/send_sms_screen.dart';
 import 'package:votestrategy/screens/main_screens/metting_screen/meeting_screen.dart';
 import 'package:votestrategy/screens/main_screens/vote_data_screen/vote_data_screen.dart';
 import 'package:votestrategy/services/app_images.dart';
@@ -24,6 +26,7 @@ class _MainScreenState extends State<MainScreen> {
       const VoteDataScreen(),
       const CanvassScreen(),
       const MeetingScreen(),
+      const SendSmsScreen(),
       const SettingScreen(),
     ];
   
@@ -38,6 +41,7 @@ class _MainScreenState extends State<MainScreen> {
         child: widgetOptions[selectedIndex],
       ),
       bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: DesignConst.kScreenBackgroundColor,
         unselectedLabelStyle: Theme.of(context).textTheme.labelSmall,
         selectedLabelStyle: Theme.of(context).textTheme.labelSmall!.copyWith(
           color: DesignConst.kPrimaryColor
@@ -60,7 +64,11 @@ class _MainScreenState extends State<MainScreen> {
             label: 'Meeting',
           ),
           BottomNavigationBarItem(
-            icon: AppAssetImage(imagePath: selectedIndex == 4 ? AppImages.navSelectedSettingIcon : AppImages.navUnSelectedSettingIcon),
+            icon: AppAssetImage(imagePath: selectedIndex == 4 ? AppImages.navSelectedCommunicationIcon : AppImages.navUnSelectedCommunicationIcon),
+            label: 'Communication',
+          ),
+          BottomNavigationBarItem(
+            icon: AppAssetImage(imagePath: selectedIndex == 5 ? AppImages.navSelectedSettingIcon : AppImages.navUnSelectedSettingIcon),
             label: 'Setting',
           ),
         ],

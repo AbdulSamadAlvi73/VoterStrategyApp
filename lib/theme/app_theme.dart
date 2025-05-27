@@ -6,6 +6,9 @@ import '../constant/design_const.dart';
 class AppTheme {
   static ThemeData lightTheme = ThemeData(
       scaffoldBackgroundColor: DesignConst.kScreenBackgroundColor,
+      appBarTheme: AppBarTheme(
+        backgroundColor: DesignConst.kAppBarColor
+      ),
       //color theme
       primaryColor: DesignConst
           .kPrimaryColor, // contrast to color white in entire app

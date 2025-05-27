@@ -12,6 +12,8 @@ typedef TextFieldOnEditingCallBack = void Function();
 typedef TextFieldOnTapOutSideCallBack = void Function(PointerDownEvent a);
 
 class CustomTextField extends StatefulWidget {
+  final TextStyle? hintStyle;
+  final TextStyle? labelstyle;
   final int? maxLines;
   final String hint;
   final VoidCallback? buttonOnTap;
@@ -88,7 +90,8 @@ class CustomTextField extends StatefulWidget {
     this.showErrorBorder = true,
     this.showFocusedBorder = true,
     this.contentPadding = EdgeInsets.zero,
-    this.border,
+    this.border, 
+    this.labelstyle, this.hintStyle,
   });
 
   @override
@@ -147,6 +150,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       children: [
         if (widget.label != null)
           TextFieldLabel(
+            style: widget.labelstyle,
             label: widget.label!,
             isRequired: widget.isRequired,
             buttonOnTap: widget.buttonOnTap,
@@ -272,7 +276,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                   letterSpacing: 0.6,
                 ),
                 errorMaxLines: 1,
-                hintStyle: Theme.of(context).textTheme.displaySmall!.copyWith(
+                hintStyle: widget.hintStyle ?? Theme.of(context).textTheme.displaySmall!.copyWith(
                   color: DesignConst.kDarkTextColor,
                 ),
                 prefixIcon: widget.prefixIcon,

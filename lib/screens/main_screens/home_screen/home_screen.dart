@@ -5,7 +5,7 @@ import 'package:votestrategy/constant/design_const.dart';
 import 'package:votestrategy/generic_widgets/image/app_asset_image.dart';
 import 'package:votestrategy/generic_widgets/screen_widgets/screen_padding.dart';
 import 'package:votestrategy/screens/main_screens/home_screen/widgets/canvass_chart.dart';
-import 'package:votestrategy/screens/main_screens/home_screen/widgets/ongoing_details.dart';
+import 'package:votestrategy/screens/main_screens/home_screen/widgets/home_ongoing_details.dart';
 import 'package:votestrategy/screens/main_screens/home_screen/widgets/voters_chart.dart';
 import 'package:votestrategy/services/app_images.dart';
 import 'package:votestrategy/utlis/helper_widgets/add_height.dart';
@@ -75,7 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   top: 20,
                   child: Column(
                     children: [
-                      OngoingDetails(),
+                      HomeOngoingDetails(),
                       AddHeight(0.04),
                       VotersChart(),
                       AddHeight(0.04),
@@ -156,7 +156,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   height: 20,
                   width: 59,
                   decoration: BoxDecoration(
-                    color:  Color(0xffBE1E2D),
+                    color:  DesignConst.kAlartLeadingNotificationColor,
                     borderRadius: BorderRadius.circular(5),
                   ),
                   child: Center(
@@ -204,7 +204,7 @@ class _HomeScreenState extends State<HomeScreen> {
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Container(
         decoration: BoxDecoration(
-          color:  Color(0xfff3d9af),
+          color:  DesignConst.reminderVote1NotificationColor,
           borderRadius: BorderRadius.circular(15)
         ),
         child: ListTile(
