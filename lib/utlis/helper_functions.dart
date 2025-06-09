@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-
 import 'package:toastification/toastification.dart';
 import 'package:votestrategy/constant/design_const.dart';
 import 'package:votestrategy/generic_widgets/dilogs/date_time_picker_dilog.dart';
