@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:votestrategy/constant/design_const.dart';
 import 'package:votestrategy/models/vote_data_model.dart';
-import 'package:votestrategy/utlis/screen_helper.dart';
 
 class VoterDetailBox extends StatelessWidget {
   final VoteModel voteModel;

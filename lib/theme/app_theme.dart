@@ -10,6 +10,10 @@ class AppTheme {
         backgroundColor: DesignConst.kAppBarColor
       ),
       //color theme
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        backgroundColor: Colors.amber,
+        elevation: 8
+      ),
       primaryColor: DesignConst
           .kPrimaryColor, // contrast to color white in entire app
       primaryColorDark: const Color(0xff00B3B3),
@@ -61,7 +65,7 @@ class AppTheme {
           fontWeight: FontWeight.w400,
           color: DesignConst.kDarkTextColor,
         ),
-        displaySmall: GoogleFonts.poppins(
+        displaySmall: GoogleFonts.inter(
           fontSize: 12,
           fontWeight: FontWeight.w400,
           color: DesignConst.kDarkTextColor,
@@ -69,7 +73,7 @@ class AppTheme {
         displayMedium: GoogleFonts.poppins(
           fontWeight: FontWeight.w600, 
             fontSize: 14),
-        displayLarge: GoogleFonts.poppins(
+        displayLarge: GoogleFonts.manrope(
           fontSize: 20,
           fontWeight: FontWeight.w700,
           color: DesignConst.kDarkTextColor,

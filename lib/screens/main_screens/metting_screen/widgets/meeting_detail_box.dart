@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:votestrategy/constant/design_const.dart';
 import 'package:votestrategy/generic_widgets/button/custom_button.dart';
-import 'package:votestrategy/generic_widgets/radio_button/custom_check_box.dart';
+import 'package:votestrategy/generic_widgets/radio_button/custom_radio_box.dart';
 import 'package:votestrategy/utlis/helper_widgets/add_width.dart';
 
 import '../../../../models/meeting_data_model.dart';
@@ -96,7 +96,7 @@ class _MeetingDetailBoxState extends State<MeetingDetailBox> {
         color: color
       ),),
       ),
-      child: CustomCheckBox(value: true, title: 'Mark Completed'),
+      child: CustomRadioBox(value: true, title: 'Mark Completed'),
     );
   }
 

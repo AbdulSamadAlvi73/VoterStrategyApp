@@ -9,6 +9,7 @@ class DesignConst {
   static const Color kDisabledColor = Color(0xff92278F);
   static const Color kScreenBackgroundColor = Color(0xffFFFFFF);
   static const Color kAppBarColor = Color(0xffFFFFFF);
+  static const Color kBottomNavBarColor = Color(0xffFFFFFF);
   static const Color kBgGreyColor = Colors.grey;
 
   // Border

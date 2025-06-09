@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:votestrategy/generic_widgets/textfield/text_field_label.dart';
-import 'package:votestrategy/utlis/helper_widgets/add_height.dart';
 
 class MessageBox extends StatefulWidget {
   final TextEditingController messageController;

@@ -9,8 +9,8 @@ class AppNavigation {
         .pushNamed(routeName, arguments: arguments);
   }
 
-  static Future<dynamic> pushReplacementTo(String routeName) {
-    return navigatorKey.currentState!.pushReplacementNamed(routeName);
+  static Future<dynamic> pushReplacementTo(String routeName, {Object? arguments}) {
+    return navigatorKey.currentState!.pushReplacementNamed(routeName, arguments: arguments);
   }
 
   static void removeAllRoutes(String routeName) {

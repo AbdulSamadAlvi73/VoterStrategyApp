@@ -4,7 +4,6 @@ import 'package:votestrategy/constant/design_const.dart';
 import 'package:votestrategy/generic_widgets/screen_widgets/screen_padding.dart';
 import 'package:votestrategy/models/vote_data_model.dart';
 import 'package:votestrategy/provider/vote_data_provider.dart';
-import 'package:votestrategy/utlis/screen_helper.dart';
 
 import 'widgets/voter_detail_box.dart';
 
@@ -31,9 +30,8 @@ class _VoteDataScreenState extends State<VoteDataScreen> {
     return Scaffold(
       extendBodyBehindAppBar: false, 
       appBar: AppBar(
+        surfaceTintColor: Colors.transparent,
         backgroundColor: DesignConst.kAppBarColor,
-        foregroundColor: DesignConst.kAppBarColor,
-        elevation: 0,
         title: Text('Voters Data', style: Theme.of(context).textTheme.displayMedium!.copyWith(
           fontSize: 16,
           fontWeight: FontWeight.w600

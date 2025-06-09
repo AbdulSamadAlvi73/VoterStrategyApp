@@ -11,4 +11,13 @@ class AppRoutesNames {
   static const canvassScreen = '/canvassScreen';
   static const createMeetingScreen = '/createMeetingScreen';
   static const canvassProgessScreen = '/canvassProgessScreen';
+
+  // setting Screens
+  static const profileSettingScreen = '/profileSettingScreen';
+  static const notificationSettingScreen = '/notificationSettingScreen';
+  static const dataSyncSettingScreen = '/dataSyncSettingScreen';
+  static const helpAndSupportSettingScreen = '/helpAndSupportSettingScreen';
+  static const activelogsSettingScreen = '/activelogsSettingScreen';
+  static const securitySettingScreen = '/securitySettingScreen';
+  static const constituencySettingsScreen = '/constituencySettingsScreen';
 }

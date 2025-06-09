@@ -1,18 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:votestrategy/arguments/main_screen_arg.dart';
 import 'package:votestrategy/generic_widgets/image/app_asset_image.dart';
 import 'package:votestrategy/screens/main_screens/canvass_screen/canvass_screen.dart';
+import 'package:votestrategy/screens/main_screens/canvassing_task_screen/canvassing_task_screen.dart';
 import 'package:votestrategy/screens/main_screens/communication_screen/communication_screen.dart';
-import 'package:votestrategy/screens/main_screens/communication_screen/send_sms_screen.dart';
+import 'package:votestrategy/screens/main_screens/data_entry_screen.dart/data_entry_screen.dart';
 import 'package:votestrategy/screens/main_screens/metting_screen/meeting_screen.dart';
 import 'package:votestrategy/screens/main_screens/vote_data_screen/vote_data_screen.dart';
+import 'package:votestrategy/screens/main_screens/voter_lookup_screen/voter_lookup_screen.dart';
 import 'package:votestrategy/services/app_images.dart';
-
 import '../../constant/design_const.dart';
 import 'home_screen/home_screen.dart';
 import 'setting_screen/setting_screen.dart';
 
 class MainScreen extends StatefulWidget {
-  const MainScreen({super.key});
+  final MainScreenArg mainScreenArg;
+  const MainScreen({super.key, required this.mainScreenArg});
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -21,13 +24,21 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int selectedIndex = 0;
 
-    List<Widget> widgetOptions = <Widget>[
+    List<Widget> highAccessUserWidgetOptions = <Widget>[
       const HomeScreen(),
       const VoteDataScreen(),
       const CanvassScreen(),
-      const MeetingScreen(),
-      const SendSmsScreen(),
-      const SettingScreen(),
+      const MeetingScreen(isUserHaveHighAccess: true,),
+      const CommunicationScreen(),
+      const SettingScreen(isUserHaveHighAccess: true,),
+    ];
+
+    List<Widget> lowAccessUserWidgetOptions = <Widget>[
+      const CanvassingTaskScreen(),
+      const VoterLookupScreen(),
+      const DataEntryScreen(),
+      const MeetingScreen(isUserHaveHighAccess: false,),
+      const SettingScreen(isUserHaveHighAccess: false,),
     ];
   
  void onItemTapped(int index) {
@@ -36,17 +47,7 @@ class _MainScreenState extends State<MainScreen> {
   }
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: widgetOptions[selectedIndex],
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: DesignConst.kScreenBackgroundColor,
-        unselectedLabelStyle: Theme.of(context).textTheme.labelSmall,
-        selectedLabelStyle: Theme.of(context).textTheme.labelSmall!.copyWith(
-          color: DesignConst.kPrimaryColor
-        ),
-        items: <BottomNavigationBarItem>[
+    List<BottomNavigationBarItem> highAccessUserNavIcons = [
           BottomNavigationBarItem(
             icon: AppAssetImage(imagePath: selectedIndex == 0 ? AppImages.navSelectedHomeIcon : AppImages.navUnSelectedHomeIcon),
             label: 'Home',
@@ -71,8 +72,43 @@ class _MainScreenState extends State<MainScreen> {
             icon: AppAssetImage(imagePath: selectedIndex == 5 ? AppImages.navSelectedSettingIcon : AppImages.navUnSelectedSettingIcon),
             label: 'Setting',
           ),
-        ],
-        useLegacyColorScheme: false,
+        ];
+
+        List<BottomNavigationBarItem> lowAccessUserNavIcons = [
+          BottomNavigationBarItem(
+            icon: AppAssetImage(imagePath: selectedIndex == 0 ? AppImages.navSelectedCanvassTaskIcon : AppImages.navUnSelectedCanvassTaskIcon),
+            label: 'Canvassing Tasks',
+          ),
+          BottomNavigationBarItem(
+            icon: AppAssetImage(imagePath: selectedIndex == 1 ? AppImages.navSelectedVoteLookupIcon : AppImages.navUnSelectedVoteLookupIcon),
+            label: 'Voter Lookup',
+          ),
+          BottomNavigationBarItem(
+            icon: AppAssetImage(imagePath: selectedIndex == 2 ? AppImages.navSelectedVoteDataIcon : AppImages.navUnSelectedVoteDataIcon),
+            label: 'Data Entry'
+          ),
+          BottomNavigationBarItem(
+            icon: AppAssetImage(imagePath: selectedIndex == 3 ? AppImages.navSelectedMeetingIcon : AppImages.navUnSelectedMeetingIcon),
+            label: 'Meeting',
+          ),
+          BottomNavigationBarItem(
+            icon: AppAssetImage(imagePath: selectedIndex == 4 ? AppImages.navSelectedSettingIcon : AppImages.navUnSelectedSettingIcon),
+            label: 'Setting',
+          ),
+        ];
+
+
+    return Scaffold(
+      body: Center(
+        child: widget.mainScreenArg.isUserHaveHighAccess ? highAccessUserWidgetOptions[selectedIndex] : lowAccessUserWidgetOptions[selectedIndex],
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        unselectedLabelStyle: Theme.of(context).textTheme.labelSmall,
+        selectedLabelStyle: Theme.of(context).textTheme.labelSmall!.copyWith(
+          color: DesignConst.kPrimaryColor
+        ),
+        backgroundColor: DesignConst.kBottomNavBarColor,
+        items: widget.mainScreenArg.isUserHaveHighAccess ? highAccessUserNavIcons : lowAccessUserNavIcons,
         unselectedItemColor: const Color.fromARGB(100, 0, 0, 0),
         showUnselectedLabels: true,
         currentIndex: selectedIndex,

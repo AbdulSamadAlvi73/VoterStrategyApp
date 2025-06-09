@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:votestrategy/constant/design_const.dart';
 import 'package:votestrategy/generic_widgets/button/custom_button.dart';
-import 'package:votestrategy/generic_widgets/radio_button/custom_check_box.dart';
+import 'package:votestrategy/generic_widgets/radio_button/custom_radio_box.dart';
 import 'package:votestrategy/generic_widgets/screen_widgets/screen_padding.dart';
 import 'package:votestrategy/generic_widgets/textfield/custom_text_field.dart';
 import 'package:votestrategy/models/canvass_data_model.dart';
@@ -152,7 +152,7 @@ class _UpdateCanvassScreenState extends State<UpdateCanvassScreen> {
                             child: Center(
                               child: Text(
                                 val.selectedImage != null
-                                    ? _getImageShortTitle(
+                                    ? HelperFunctions.getImageShortTitle(
                                       val.selectedImage!.name,
                                     )
                                     : 'Choose File',
@@ -196,7 +196,7 @@ class _UpdateCanvassScreenState extends State<UpdateCanvassScreen> {
                       physics: NeverScrollableScrollPhysics(),
                       itemCount: val.status.length,
                       itemBuilder: (context, index) {
-                        return CustomCheckBox(
+                        return CustomRadioBox(
                           value: val.selectedStatus == val.status[index] ? true : false,
                           title: val.status[index],
                           onTap: () {
@@ -227,25 +227,5 @@ class _UpdateCanvassScreenState extends State<UpdateCanvassScreen> {
         ),
       ),
     );
-  }
-
-  String _getImageShortTitle(String input) {
-    String input = "mynameismaviaiamasuperman";
-
-    final regex = RegExp('.{1,10}');
-    final matches = regex.allMatches(input).toList();
-
-    String result = "";
-
-    for (int i = 0; i < matches.length; i++) {
-      result += matches[i].group(0)!;
-      if (i != matches.length - 1) {
-        result += '....';
-        return result;
-      }
-    }
-
-    print(result);
-    return result;
   }
 }

@@ -33,9 +33,13 @@ class DataConst {
   static const double kAcceptDeclineBorederRadius = 8;
   static const double kHistoryBorederRadius = 8;
 
-
 // OnlineOfflineButton
   static const double kOnlineOfflineButtonTextSize = 12;
   static const double kOnlineOfflineButtonRedius = 18;
   static const double kOnlineOfflineButtonWidth = 80;
+
+// appStroges keys
+  static const String khighAccessUserSignInKey = 'highAccessUserSignInKey';
+  static const String kSelectedLanuageKey = 'SelectedLanuageKey';
+
 }

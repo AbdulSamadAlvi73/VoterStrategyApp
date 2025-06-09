@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:votestrategy/generic_widgets/screen_widgets/screen_padding.dart';
 import 'package:votestrategy/models/canvass_data_model.dart';
 import 'package:votestrategy/provider/canvass_data_provider.dart';
+import '../../../constant/design_const.dart';
 import 'widget/canvass_detail_box.dart';
 
 class CanvassScreen extends StatefulWidget {
@@ -28,6 +29,8 @@ class _CanvassScreenState extends State<CanvassScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        surfaceTintColor: Colors.transparent,
+        backgroundColor: DesignConst.kAppBarColor,
         title: Text(
           'Canvassing',
           style: Theme.of(context).textTheme.displayMedium!.copyWith(

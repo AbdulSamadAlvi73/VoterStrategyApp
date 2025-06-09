@@ -1,10 +1,5 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/widgets.dart';
-import 'package:http/http.dart' as http;
-import 'dart:ui' as ui;
-import 'dart:typed_data';
 
 import 'package:toastification/toastification.dart';
 import 'package:votestrategy/constant/design_const.dart';
@@ -28,11 +23,34 @@ class BottomSheetsAndDialogs {
 }
 
 class HelperFunctions {
-  void showNotification(String message, {required ToastificationType type}) {
+  static void showNotification(String message, {required ToastificationType type}) {
+    toastification.dismissAll(delayForAnimation: true);
+
     toastification.show(
       title: Text(message),
       type: type,
+      style: ToastificationStyle.fillColored,
       autoCloseDuration: const Duration(seconds: 5),
     );
+  }
+
+  static   String getImageShortTitle(String input) {
+    String input = "mynameismaviaiamasuperman";
+
+    final regex = RegExp('.{1,10}');
+    final matches = regex.allMatches(input).toList();
+
+    String result = "";
+
+    for (int i = 0; i < matches.length; i++) {
+      result += matches[i].group(0)!;
+      if (i != matches.length - 1) {
+        result += '....';
+        return result;
+      }
+    }
+
+    print(result);
+    return result;
   }
 }

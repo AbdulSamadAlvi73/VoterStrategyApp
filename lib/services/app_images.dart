@@ -8,7 +8,7 @@ class AppImages {
 
   // AppIcons
   static final appLogo = _concatPathAndImage("app_logo.svg");
-    static final imagePlaceHolderIcon = _concatPathAndImage("image_placeholder.svg");
+  static final imagePlaceHolderIcon = _concatPathAndImage("image_placeholder.svg");
 
   // Bottom Nav Icons
   static final navSelectedHomeIcon = _concatPathAndImage("nav_selected_home_icon.svg");
@@ -29,6 +29,12 @@ class AppImages {
   static final navSelectedSettingIcon = _concatPathAndImage("nav_selected_setting_icon.svg");
   static final navUnSelectedSettingIcon = _concatPathAndImage("nav_unselected_setting_icon.svg");
 
+  static final navSelectedCanvassTaskIcon = _concatPathAndImage('nav_selected_canvass_task_icon.svg');
+  static final navUnSelectedCanvassTaskIcon = _concatPathAndImage('nav_unselected_canvass_task_icon.svg');
+
+  static final navSelectedVoteLookupIcon = _concatPathAndImage('nav_selected_vote_lookup_icon.svg');
+  static final navUnSelectedVoteLookupIcon = _concatPathAndImage('nav_unselected_vote_lookup_icon.svg');
+
   // growth icons
   static final highGrowthIcon = _concatPathAndImage("high_growth_icon.svg");
   static final lowGrowthIcon = _concatPathAndImage("low_growth_icon.svg");
@@ -46,4 +52,25 @@ class AppImages {
   static final constituencyUnselectedLeadingIconImage = _concatPathAndImage('constituency_unselected_leading_icon_image.svg');
   static final activitylogsUnselectedLeadingIconImage = _concatPathAndImage('activitylogs_unseleted_leading_icon_image.svg');
   static final securityUnselectedLeadingIconImage = _concatPathAndImage('security_unselected_leading_icon_image.svg');
+  static final appVersionUnselectedLeadingIconImage = _concatPathAndImage('app_version_unselected_leading_icon_image.svg');
+  static final dataSyncUnselectedLeadingIconImage = _concatPathAndImage('data_sync_unselected_leading_icon_image.svg');
+  static final helpSupportUnselectedLeadingIconImage = _concatPathAndImage('help_support_unselected_leading_icon_image.svg');
+  static final languageUnselectedLeadingIconImage = _concatPathAndImage('language_unselected_leading_icon_image.svg');
+  static final logoutUnselectedLeadingIconImage = _concatPathAndImage('logout_unselected_leading_icon_image.svg');
+  static final themeUnselectedLeadingIconImage = _concatPathAndImage('theme_unselected_leading_icon_image.svg');
+
+  // map image
+  static final mapImage = _concatPathAndImage('map.jpg');
+
+  // login History icon Image
+  static final phoneIconImage = _concatPathAndImage('phone_icon_image.svg');
+  static final laptopIconImage = _concatPathAndImage('laptop_icon_image.svg');
+  static final computerIconImage = _concatPathAndImage('computer_icon_image.svg');
+
+  // static images
+  static final leadingIconReportInfo = _concatPathAndImage('leading_icon_report_info.svg');
+  static final profileImage = _concatPathAndImage('profile_image.svg');
+  static final image = _concatPathAndImage('image.jpg');
+  static final smsCampaign = _concatPathAndImage('sms_campaign.svg');
+
 }

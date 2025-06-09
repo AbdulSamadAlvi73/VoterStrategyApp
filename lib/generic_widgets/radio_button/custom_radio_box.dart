@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:votestrategy/constant/design_const.dart';
 import 'package:votestrategy/utlis/screen_helper.dart';
 
-class CustomCheckBox extends StatefulWidget {
+class CustomRadioBox extends StatefulWidget {
   bool value;
   String title;
   TextStyle? style;
   VoidCallback? onTap;
   final bool isUsedInHorizontal;
-  CustomCheckBox({
+  CustomRadioBox({
     super.key,
     required this.value,
     this.style,
@@ -19,10 +18,10 @@ class CustomCheckBox extends StatefulWidget {
   });
 
   @override
-  State<CustomCheckBox> createState() => _CustomCheckBoxState();
+  State<CustomRadioBox> createState() => _CustomRadioBoxState();
 }
 
-class _CustomCheckBoxState extends State<CustomCheckBox> {
+class _CustomRadioBoxState extends State<CustomRadioBox> {
   @override
   Widget build(BuildContext context) {
   double width = ScreenHelper.getScreenWidth(context);

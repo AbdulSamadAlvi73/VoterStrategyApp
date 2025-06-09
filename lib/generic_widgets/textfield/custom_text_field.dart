@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:toastification/toastification.dart';
 import 'package:votestrategy/constant/data_const.dart';
-import 'package:votestrategy/utlis/screen_helper.dart';
+import 'package:votestrategy/utlis/helper_functions.dart';
 import 'package:votestrategy/constant/design_const.dart';
 import 'package:votestrategy/generic_widgets/textfield/text_field_label.dart';
 
@@ -187,15 +188,17 @@ class _CustomTextFieldState extends State<CustomTextField> {
               validator: (value) {
                 if (widget.isValidate) {
                   if (value == null || value.trim().isEmpty) {
-                    return widget.validationText;
-                  } else if (widget.isEmail && value.trim().isNotEmpty) {
+                    HelperFunctions.showNotification(widget.validationText, type: ToastificationType.error);
+                    // return widget.validationText;
+                  } else if (widget.isEmail && value.trim().isNotEmpty) { 
                     final RegExp regex = RegExp(
                       r'^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,}$',
                       caseSensitive: false,
                       multiLine: false,
                     );
                     if (!regex.hasMatch(value.trim())) {
-                      return 'Invalid email';
+                      HelperFunctions.showNotification('Invalid email', type: ToastificationType.error);
+                      // return 'Invalid email';
                     }
                   } else if (widget.isPassword && value.trim().isNotEmpty) {
                     // Check for at least one uppercase letter
@@ -210,31 +213,40 @@ class _CustomTextFieldState extends State<CustomTextField> {
                     final digitRegex = RegExp(r'[0-9]');
 
                     if (value.trim().length < 6) {
-                      return 'Password minimum length is 6';
+                      HelperFunctions.showNotification('Password minimum length is 6', type: ToastificationType.error);
+                      // return 'Password minimum length is 6';
                     } else if (!upperCaseRegex.hasMatch(value.trim())) {
-                      return 'Password must have at least one uppercase';
+                      HelperFunctions.showNotification('Password must have at least one uppercase', type: ToastificationType.error);
+                      // return 'Password must have at least one uppercase';
                     } else if (!lowerCaseRegex.hasMatch(value.trim())) {
-                      return 'Password must have at least one lowercase';
+                      HelperFunctions.showNotification('Password must have at least one lowercase', type: ToastificationType.error);
+                      // return 'Password must have at least one lowercase';
                     } else if (!specialCharacterRegex.hasMatch(value.trim())) {
-                      return 'Password must have at least one special character';
+                      HelperFunctions.showNotification('Password must have at least one special character', type: ToastificationType.error);
+                      // return 'Password must have at least one special character';
                     } else if (!digitRegex.hasMatch(value.trim())) {
-                      return 'Password must have at least one number';
+                      HelperFunctions.showNotification('Password must have at least one number', type: ToastificationType.error);
+                      // return 'Password must have at least one number';
                     }
                   } else if (widget.isPhoneNumber && value.trim().isNotEmpty) {
                     final RegExp numberRegExp = RegExp(r'^[0-9]*$');
                     if (!numberRegExp.hasMatch(value.trim())) {
-                      return 'Invalid phone number';
+                      HelperFunctions.showNotification('Invalid phone number', type: ToastificationType.error);
+                      // return 'Invalid phone number';
                     } else if (widget.countryCode == "+1") {
                       if (value.trim().length != 11) {
-                        return 'Phone number length must be 11';
+                        HelperFunctions.showNotification('Phone number length must be 11', type: ToastificationType.error);
+                        // return 'Phone number length must be 11';
                       }
                     } else if (widget.countryCode == "+92") {
                       if (value.trim().length != 10) {
-                        return 'Phone number length must be 10';
+                        HelperFunctions.showNotification('Phone number length must be 10', type: ToastificationType.error);
+                        // return 'Phone number length must be 10';
                       }
                     } else if (widget.countryCode == "+966") {
                       if (value.trim().length != 7) {
-                        return 'Phone number length must be 7';
+                        HelperFunctions.showNotification('Phone number length must be 7', type: ToastificationType.error);
+                        // return 'Phone number length must be 7';
                       }
                     }
                   }

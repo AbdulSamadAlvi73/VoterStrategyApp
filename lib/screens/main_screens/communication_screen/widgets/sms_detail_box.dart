@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:votestrategy/constant/design_const.dart';
 import 'package:votestrategy/models/sms_data_model.dart';
-import 'package:votestrategy/models/vote_data_model.dart';
 
 class SMSDetailBox extends StatelessWidget {
   final SmsModel smsModel;
@@ -36,20 +35,6 @@ class SMSDetailBox extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Align(
-              alignment: Alignment.topRight,
-              child: TextButton(
-                onPressed: () {},
-                child: Text(
-                  'View All ➜',
-                  style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 11,
-                    color: DesignConst.kGreyTextColor,
-                  ),
-                ),
-              ),
-            ),
             _showCustomTile(
               context,
               title: 'Group',

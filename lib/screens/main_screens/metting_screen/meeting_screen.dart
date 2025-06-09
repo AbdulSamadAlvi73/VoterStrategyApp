@@ -9,7 +9,8 @@ import 'package:votestrategy/screens/main_screens/metting_screen/widgets/meeting
 import 'package:votestrategy/utlis/helper_widgets/add_height.dart';
 
 class MeetingScreen extends StatefulWidget {
-  const MeetingScreen({super.key});
+  final bool isUserHaveHighAccess;
+  const MeetingScreen({super.key, required this.isUserHaveHighAccess});
 
   @override
   State<MeetingScreen> createState() => _MeetingScreenState();
@@ -49,6 +50,8 @@ class _MeetingScreenState extends State<MeetingScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
+        surfaceTintColor: Colors.transparent,
+        backgroundColor: DesignConst.kAppBarColor,
         title: Text(
           'Meeting',
           style: Theme.of(context).textTheme.displayMedium!.copyWith(
@@ -83,7 +86,7 @@ class _MeetingScreenState extends State<MeetingScreen> {
                 ),
               ),
               AddHeight(0.04),
-              
+              if(widget.isUserHaveHighAccess) ...[
               CustomButton(title: 'Schedule New Meeting', onTap: (){
                 AppNavigation.navigateTo(AppRoutesNames.createMeetingScreen);
               }, setWidth: 0.55 ,style: Theme.of(context).textTheme.displayMedium!.copyWith(
@@ -92,6 +95,7 @@ class _MeetingScreenState extends State<MeetingScreen> {
                 color: DesignConst.kLighyTextColor
               ),),
               AddHeight(0.04),
+              ],
               ListView.builder(
                 physics: NeverScrollableScrollPhysics(),
                 shrinkWrap: true,

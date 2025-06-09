@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:votestrategy/routing/app_navigator.dart';
 
 class UpdateCanvassProvider extends GetxController {
-  final ImagePicker picker = ImagePicker();
+  final ImagePicker _picker = ImagePicker();
   DateTime? _selectedDate;
   DateTime? get selectedDate => _selectedDate;
  
@@ -28,7 +27,7 @@ class UpdateCanvassProvider extends GetxController {
 
 
   onImageSelect() async{
-    final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
     _selectedImage = image;
     update();
   }

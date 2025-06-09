@@ -10,13 +10,16 @@ class CustomDropDownField extends StatelessWidget {
   final String label;
   final Object? selectedItem;
   final String hintText;
+  final TextStyle? hintStyle;
+  final TextStyle? textStyle;
   const CustomDropDownField({
     super.key,
     required this.items,
     required this.onChanged,
-    required this.label,
+    this.label = '',
+    this.hintStyle,
     required this.selectedItem,
-    required this.hintText,
+    required this.hintText, this.textStyle,
   });
 
   @override
@@ -24,20 +27,22 @@ class CustomDropDownField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if(label.isNotEmpty) ...[
         Text(
           label,
-          style: Theme.of(context).textTheme.displayMedium!.copyWith(
+          style: textStyle ?? Theme.of(context).textTheme.displayMedium!.copyWith(
             fontSize: 16,
             fontWeight: FontWeight.w400,
             color: DesignConst.kDropDownFieldLabelColor,
           ),
         ),
         AddHeight(0.008),
+        ],
         DropdownButtonFormField(
           dropdownColor: DesignConst.kScreenBackgroundColor,
           decoration: InputDecoration(
             hintText: hintText,
-            hintStyle: Theme.of(context).textTheme.displayMedium!.copyWith(
+            hintStyle: hintStyle ?? Theme.of(context).textTheme.displayMedium!.copyWith(
               color: DesignConst.kDropDownFieldHintColor,
               fontSize: 12,
               fontWeight: FontWeight.w400,

@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:votestrategy/routing/app_navigator.dart';
 
 import '../controller/meeting_data_controller.dart';
