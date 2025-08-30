@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:votestrategy/arguments/main_screen_arg.dart';
-import 'package:votestrategy/screens/auth_screen/signin_screen.dart';
-import 'package:votestrategy/screens/auth_screen/signup_screen.dart';
+import 'package:votestrategy/arguments/otp_screen_arg.dart';
+import 'package:votestrategy/arguments/reset_password_screen_arg.dart';
+import 'package:votestrategy/screens/auth_screens/forget_pasword_screen.dart';
+import 'package:votestrategy/screens/auth_screens/otp_screen/otp_screen.dart';
+import 'package:votestrategy/screens/auth_screens/reset_password_screen.dart';
+import 'package:votestrategy/screens/auth_screens/signin_screen.dart';
+import 'package:votestrategy/screens/auth_screens/signup_screen.dart';
 import 'package:votestrategy/screens/main_screens/canvass_screen/widget/canvass_progess/canvass_progress_screen.dart';
 import 'package:votestrategy/screens/main_screens/main_screen.dart';
 import 'package:votestrategy/screens/main_screens/home_screen/home_screen.dart';
@@ -27,10 +32,16 @@ class RouteGenerator {
         return _screenRoute(screen: SignupScreen());
       case AppRoutesNames.signinScreen:
         return _screenRoute(screen: SigninScreen());
+      case AppRoutesNames.forgotPasswordScreen:
+        return _screenRoute(screen: ForgetPaswordScreen());
+      case AppRoutesNames.resetPasswordScreen:
+        return _screenRoute(screen: ResetPaswordScreen(resetPasswordScreenArg: settings.arguments as ResetPasswordScreenArg,));
       case AppRoutesNames.homeScreen:
         return _screenRoute(screen: HomeScreen());
       case AppRoutesNames.mainScreen:
         return _screenRoute(screen: MainScreen(mainScreenArg: settings.arguments as MainScreenArg),);
+      case AppRoutesNames.otpScreen:
+        return _screenRoute(screen: OtpScreen(otpScreenArg: settings.arguments as OtpScreenArg),);
       case AppRoutesNames.settingScreen:
         return _screenRoute(screen: SettingScreen());
       case AppRoutesNames.createMeetingScreen:

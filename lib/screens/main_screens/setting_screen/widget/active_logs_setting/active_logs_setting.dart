@@ -5,7 +5,6 @@ import 'package:votestrategy/generic_widgets/screen_widgets/screen_padding.dart'
 import 'package:votestrategy/provider/activity_logs_provider.dart';
 import 'package:votestrategy/screens/main_screens/setting_screen/widget/active_logs_setting/widget/log_notifier_tile.dart';
 import 'package:votestrategy/utlis/helper_functions.dart';
-import 'package:intl/intl.dart';
 import 'package:votestrategy/utlis/helper_widgets/add_height.dart';
 import '../../../../../constant/design_const.dart';
 import '../../../../../generic_widgets/textfield/custom_text_field.dart';
@@ -34,7 +33,6 @@ class _ActiveLogsSettingState extends State<ActiveLogsSetting> {
 
   @override
   Widget build(BuildContext context) {
-    final formatter = DateFormat('dd-MM-yyyy');
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -56,13 +54,9 @@ class _ActiveLogsSettingState extends State<ActiveLogsSetting> {
               children: [
                 CustomTextField(
                   textEditingController: TextEditingController(
-                    text:
-                        val.selectedDate == null
-                            ? 'Select Date'
-                            : formatter.format(val.selectedDate!),
+                    text: HelperFunctions.getDateText(val.selectedDate)
                   ),
                   isReadOnly: true,
-                  hint: 'Select a date',
                   label: 'Date',
                   border: OutlineInputBorder(
                     borderSide: BorderSide(
@@ -71,13 +65,9 @@ class _ActiveLogsSettingState extends State<ActiveLogsSetting> {
                     ),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  hintStyle: Theme.of(context).textTheme.displayMedium!
-                      .copyWith(fontSize: 12, fontWeight: FontWeight.w400),
-                  onTapCallBack:
-                      () => BottomSheetsAndDialogs.showDatePickerDilog(
-                        context,
-                        onDateSelected: val.onChangedDate,
-                      ),
+                  onTapCallBack: (){
+                    val.onChangedDate(context);
+                  }
                 ),
                 AddHeight(0.02),
                 Text(

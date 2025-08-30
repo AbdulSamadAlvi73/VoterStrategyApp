@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:votestrategy/controller/auth_controller.dart';
 import 'package:votestrategy/generic_widgets/image/app_asset_image.dart';
 import 'package:votestrategy/generic_widgets/screen_widgets/screen_padding.dart';
 import 'package:votestrategy/provider/setting_provider.dart';
@@ -7,7 +8,6 @@ import 'package:votestrategy/routing/app_navigator.dart';
 import 'package:votestrategy/routing/app_route_names.dart';
 import 'package:votestrategy/screens/main_screens/setting_screen/widget/tile_box.dart';
 import 'package:votestrategy/services/app_images.dart';
-import 'package:votestrategy/utlis/app_storage.dart';
 import 'package:votestrategy/utlis/helper_widgets/add_height.dart';
 
 class SettingScreen extends StatefulWidget {
@@ -91,9 +91,7 @@ class _SettingScreenState extends State<SettingScreen> {
               TileBox(
               title: 'Logout', 
               onTap: () async{
-                await AppStorage.cleanData();
-                await Get.deleteAll();
-                AppNavigation.removeAllRoutes(AppRoutesNames.signinScreen);
+                await AuthController.logOut();
               },
               selectedleading: AppAssetImage(imagePath: AppImages.logoutUnselectedLeadingIconImage),
               unselectedLeadingIcon: AppAssetImage(imagePath: AppImages.logoutUnselectedLeadingIconImage),

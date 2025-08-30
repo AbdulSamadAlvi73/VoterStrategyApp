@@ -3,9 +3,11 @@ class MeetingDataModel {
 }
 
 class MeetingModel {
-  final String meeting = 'Public Awareness Drive';
-  final String location = 'Zone 3 - Block B';
-  final String date = '27 April 2025, 3:00 PM';
-  final String expected = '50';
-  final String status = 'Scheduled';
+  final String meeting;
+  final String location;
+  final String date;
+  final String expected;
+  final String status;
+
+  MeetingModel({this.meeting = '', this.location = '', this.expected = '', this.status = '', this.date = ''});
 }

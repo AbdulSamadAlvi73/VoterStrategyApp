@@ -35,6 +35,5 @@ class VoterRepliesTab extends StatelessWidget {
         ],
       ),
     );
-    ;
   }
 }

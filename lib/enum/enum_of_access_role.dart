@@ -1,0 +1,3 @@
+enum EnumOfAccessRole {
+  voter,
+}

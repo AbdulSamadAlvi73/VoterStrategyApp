@@ -21,9 +21,9 @@ class ApiLinks {
   static late final String baseURL;
   static late final String baseURLImage;
 
-  static const String _developmentURL = "https://backend.dispatchpro.us/api/v1";
-  static const String _productionURL = 'https://backend.dispatchpro.us/api/v1';
-  static const String _localURL = '';
+  static const String _developmentURL = "https://faab55.com/voterstrategydashboard/public/api";
+  static const String _productionURL = 'https://faab55.com/voterstrategydashboard/public/api';
+  static const String _localURL = 'https://faab55.com/voterstrategydashboard/public/api';
 
   //test base Image URL
   static const String _developmentImageURL = "";
@@ -35,30 +35,15 @@ class ApiLinks {
 
   // Socket Url
   static final String socketUrl = '$baseURL/socket';
+  static final String auth = 'auth';
 
-
-
-  static const String signIn = "/login";
-  static const String signOut = "/logout";
-
-  static const String getUserDetails = "/mobile-driver/me";
-
-  static const String getUserWallet = "/mobile-driver/wallet";
-  static const String getTodayJobs = "/mobile-driver/job-list/today";
-  static const String getCompletedJobs = "/mobile-driver/completed-jobs";
-  static const String bookingUpdate = "/mobile-driver/booking-update/";
-  static const String onlineOfflineUpdate = "/mobile-driver/update-status";
-  static const String createbooking = "/mobile-driver/create-booking";
-  static const String acceptBooking = "/mobile-driver/accept-booking/";
-  static const String getFollowOnJob = "/mobile-driver/job-follow-on";
-  static const String poolJobs = "/mobile-driver/job-pool";
-  static const String walletHistory = "/mobile-driver/wallet/history";
-  static const String addReview = "/mobile-driver/reviews";
-  static const String ongoingjobs = "/mobile-driver/ongoing-job";
-  static const String getNotifications = "/mobile-driver/notifications";
-
-  
-
+  //auth 
+  static const String login = "/auth/login";
+  static const String logout = "/auth/logout";
+  static const String register = "/auth/register";
+  static const String verifyOtp = "/auth/verify-otp";
+  static const String resetPassword = "/auth/reset-password";
+  static const String forgetPassword = "/auth/forget-password";
 }
 
 enum EnvironmentFlavours {

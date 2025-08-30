@@ -1,15 +1,24 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import '../routing/app_navigator.dart';
 
 class ActivityLogsProvider extends GetxController {
   DateTime? _selectedDate;
   DateTime? get selectedDate => _selectedDate;
+  DateTime initialDate = DateTime.now();
 
-  onChangedDate(DateTime? value) {
-    _selectedDate = value;
+  onChangedDate(BuildContext context) async {
+    var newDate = await showDatePicker(
+      context: context,
+      initialDate: selectedDate ?? initialDate,
+      firstDate: initialDate,
+      lastDate: DateTime(initialDate.year, initialDate.month + 2, initialDate.day),
+    );
+
+    if(newDate == null) return;
+
+     _selectedDate = newDate;
+
     update();
-    AppNavigation.goBack();
   }
 
   List<String> logFilterNames = ['Login', 'SMS Sent', 'Data Entry'];

@@ -21,17 +21,13 @@ class SignupScreen extends StatefulWidget {
 }
 
 class _SignupScreenState extends State<SignupScreen> {
-  
-  TextEditingController userController = TextEditingController();
-  TextEditingController emailController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
-  TextEditingController confrimPasswordController = TextEditingController();
   bool isChecked = false;
   @override
   void initState() {
     // TODO: implement initState
     if (Get.isRegistered<AuthProvider>()) {
-      Get.find<AuthProvider>();
+      Get.delete<AuthProvider>();
+      Get.put(AuthProvider());
     } else {
       Get.put(AuthProvider());
     }
@@ -73,17 +69,26 @@ class _SignupScreenState extends State<SignupScreen> {
                           // user name field
                           CustomTextField(
                             showShadow: true,
-                            label: 'User Name',
-                            textEditingController: userController,
+                            label: 'Name',
+                            textEditingController: val.nameController,
                             showFocusedBorder: true,
                             hint: 'jeo',
+                          ),
+                          AddHeight(0.02),
+                          // user name field
+                          CustomTextField(
+                            showShadow: true,
+                            label: 'User Name',
+                            textEditingController: val.userController,
+                            showFocusedBorder: true,
+                            hint: 'jeo123',
                           ),
                           AddHeight(0.02),
                           // email text Field
                           CustomTextField(
                             showShadow: true,
                             label: 'Email',
-                            textEditingController: emailController,
+                            textEditingController: val.emailController,
                             showFocusedBorder: true,
                             hint: 'email@gmail.com',
                             isEmail: true,
@@ -92,7 +97,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           // password text Field
                           CustomTextField(
                             showShadow: true,
-                            textEditingController: passwordController,
+                            textEditingController: val.passwordController,
                             label: 'Password',
                             showFocusedBorder: true,
                             hint: '*********',
@@ -102,7 +107,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           AddHeight(0.02),
                           CustomTextField(
                             showShadow: true,
-                            textEditingController: confrimPasswordController,
+                            textEditingController: val.confrimPasswordController,
                             label: 'Confrim Password',
                             showFocusedBorder: true,
                             hint: '*********',
@@ -110,7 +115,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                           AddHeight(0.04),
                           CustomButton(title: 'Sign up', onTap: (){
-                            AppNavigation.pushReplacementTo(AppRoutesNames.mainScreen);
+                            val.signUp();
                           }),
                           AddHeight(0.03),
                           RichText(text: TextSpan(
@@ -123,7 +128,8 @@ class _SignupScreenState extends State<SignupScreen> {
                     AppNavigation.pushReplacementTo(AppRoutesNames.signinScreen);
                   },),
                             ]
-                          ))
+                          )),
+                          AddHeight(0.03),
                         ],
                       ),
                     ),

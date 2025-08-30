@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:votestrategy/constant/design_const.dart';
-import 'package:votestrategy/provider/setting_provider.dart';
-
 import '../../../../../../generic_widgets/button/custom_button.dart';
 import '../../../../../../generic_widgets/button/custom_toggled_button.dart';
 import '../../../../../../provider/notification_setting_provider.dart';

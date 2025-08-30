@@ -1,24 +1,10 @@
+import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
 import 'package:toastification/toastification.dart';
-import 'package:votestrategy/constant/design_const.dart';
-import 'package:votestrategy/generic_widgets/dilogs/date_time_picker_dilog.dart';
 
 class BottomSheetsAndDialogs {
-  static showDatePickerDilog(
-    BuildContext context, {
-    required Function(DateTime) onDateSelected,
-  }) {
-    return showDialog(
-      context: context,
-      builder: (_) {
-        return AlertDialog(
-          backgroundColor: DesignConst.kScreenBackgroundColor,
-          content: DateTimePickerDilog(onDateSelected: onDateSelected),
-        );
-      },
-    );
-  }
 }
 
 class HelperFunctions {
@@ -31,6 +17,14 @@ class HelperFunctions {
       style: ToastificationStyle.fillColored,
       autoCloseDuration: const Duration(seconds: 5),
     );
+  }
+
+  static void showLoading(){
+    BotToast.showLoading();
+  }
+
+  static void closeAllLoading(){
+    BotToast.closeAllLoading();
   }
 
   static   String getImageShortTitle(String input) {
@@ -51,5 +45,25 @@ class HelperFunctions {
 
     print(result);
     return result;
+  }
+
+  static String getDateText(DateTime? date){
+    if (date == null) {
+      return 'Select Date';
+    }else{
+      print(date);
+      return DateFormat('MM/dd/yyyy').format(date);
+    }
+  }
+
+    static String getTimeText(BuildContext context, TimeOfDay? time){
+    if (time == null) {
+      return 'Select Date';
+    }else{
+      final hour = time.hour;
+      final minute = time.minute;
+
+      return TimeOfDay(hour: hour, minute: minute).format(context);
+    }
   }
 }

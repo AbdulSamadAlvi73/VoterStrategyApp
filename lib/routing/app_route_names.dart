@@ -1,9 +1,16 @@
 
 class AppRoutesNames {
   static const initial = "/";
-  static const homeScreen = '/homeScreen';
+
+  // auth Screens
+  static const otpScreen = '/otpScreen';
   static const signupScreen = '/signupScreen';
   static const signinScreen = '/signinScreen';
+  static const resetPasswordScreen = '/resetPasswordScreen';
+  static const forgotPasswordScreen = '/forgotPasswordScreen';
+
+  // main Screens
+  static const homeScreen = '/homeScreen';
   static const mainScreen = '/mainScreen';
   static const settingScreen = '/settinScreen';
   static const meetingScreen = '/meetingScreen';
@@ -20,4 +27,5 @@ class AppRoutesNames {
   static const activelogsSettingScreen = '/activelogsSettingScreen';
   static const securitySettingScreen = '/securitySettingScreen';
   static const constituencySettingsScreen = '/constituencySettingsScreen';
+
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:get/get.dart';
 import 'package:votestrategy/constant/design_const.dart';
 import 'package:votestrategy/generic_widgets/button/custom_button.dart';
@@ -29,7 +28,6 @@ class _CreateMeetingScreenState extends State<CreateMeetingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final formatter = DateFormat('dd-MM-yyyy');
     TextEditingController meetingColtroller = TextEditingController();
     TextEditingController notesColtroller = TextEditingController();
     TextEditingController expectedAttendeesColtroller = TextEditingController();
@@ -37,6 +35,8 @@ class _CreateMeetingScreenState extends State<CreateMeetingScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
+        surfaceTintColor: Colors.transparent,
+        backgroundColor: DesignConst.kAppBarColor,
         title: Text(
           'Create New Meeting',
           style: Theme.of(context).textTheme.displayMedium!.copyWith(
@@ -102,10 +102,9 @@ class _CreateMeetingScreenState extends State<CreateMeetingScreen> {
                       Expanded(
                         child: CustomTextField(
                           textEditingController: TextEditingController(
-                            text: val.selectedDate == null ? 'Select Date' : formatter.format(val.selectedDate!) ,
+                            text: HelperFunctions.getDateText(val.selectedDate),
                           ),
                           isReadOnly: true,
-                          hint: 'Select a date',
                           label: 'Date',
                           border: OutlineInputBorder(
                             borderSide: BorderSide(
@@ -114,27 +113,32 @@ class _CreateMeetingScreenState extends State<CreateMeetingScreen> {
                             ),
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          hintStyle: Theme.of(
-                            context,
-                          ).textTheme.displayMedium!.copyWith(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                          ),
-                          onTapCallBack:
-                              () => BottomSheetsAndDialogs.showDatePickerDilog(
-                                context,
-                                onDateSelected: val.onChangedDate,
-                              ),
+                          onTapCallBack: () {
+                            val.onChangedDate(context);
+                          },
                         ),
                       ),
                       AddWidth(0.02),
                       Expanded(
-                        child: CustomDropDownField(
-                          items: val.locations,
-                          onChanged: val.onChangedLocation,
+                        child: CustomTextField(
+                          textEditingController: TextEditingController(
+                            text: HelperFunctions.getTimeText(
+                              context,
+                              val.selectedTime,
+                            ),
+                          ),
+                          isReadOnly: true,
                           label: 'Time',
-                          selectedItem: val.selectedLocation,
-                          hintText: 'Select Time',
+                          border: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              width: 1,
+                              color: DesignConst.kDropDownFieldBorderColor,
+                            ),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          onTapCallBack: () {
+                            val.onChangedTime(context);
+                          },
                         ),
                       ),
                     ],

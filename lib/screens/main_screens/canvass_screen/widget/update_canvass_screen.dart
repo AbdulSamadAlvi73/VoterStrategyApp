@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:votestrategy/constant/design_const.dart';
 import 'package:votestrategy/generic_widgets/button/custom_button.dart';
 import 'package:votestrategy/generic_widgets/radio_button/custom_radio_box.dart';
@@ -21,7 +20,6 @@ class UpdateCanvassScreen extends StatefulWidget {
 }
 
 class _UpdateCanvassScreenState extends State<UpdateCanvassScreen> {
-  final formatter = DateFormat('dd-MM-yyyy');
   final TextEditingController notesColtroller = TextEditingController();
 
   @override
@@ -59,13 +57,9 @@ class _UpdateCanvassScreenState extends State<UpdateCanvassScreen> {
                 children: [
                   CustomTextField(
                     textEditingController: TextEditingController(
-                      text:
-                          val.selectedDate != null
-                              ? formatter.format(val.selectedDate!)
-                              : '',
+                      text: HelperFunctions.getDateText(val.selectedDate),
                     ),
                     isReadOnly: true,
-                    hint: 'Select a date',
                     label: 'Date of Activity',
                     labelstyle: Theme.of(
                       context,
@@ -81,13 +75,9 @@ class _UpdateCanvassScreenState extends State<UpdateCanvassScreen> {
                       ),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    hintStyle: Theme.of(context).textTheme.displayMedium!
-                        .copyWith(fontSize: 12, fontWeight: FontWeight.w400),
-                    onTapCallBack:
-                        () => BottomSheetsAndDialogs.showDatePickerDilog(
-                          context,
-                          onDateSelected: val.onChangedDate,
-                        ),
+                    onTapCallBack: () {
+                      val.onChangedDate(context);
+                    },
                   ),
                   AddHeight(0.02),
                   CustomTextField(
@@ -197,7 +187,10 @@ class _UpdateCanvassScreenState extends State<UpdateCanvassScreen> {
                       itemCount: val.status.length,
                       itemBuilder: (context, index) {
                         return CustomRadioBox(
-                          value: val.selectedStatus == val.status[index] ? true : false,
+                          value:
+                              val.selectedStatus == val.status[index]
+                                  ? true
+                                  : false,
                           title: val.status[index],
                           onTap: () {
                             val.onChangeStatus(val.status[index]);

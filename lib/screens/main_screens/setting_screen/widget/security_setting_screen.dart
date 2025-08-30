@@ -4,9 +4,8 @@ import 'package:votestrategy/generic_widgets/button/custom_button.dart';
 import 'package:votestrategy/generic_widgets/screen_widgets/screen_padding.dart';
 import 'package:votestrategy/provider/setting_provider.dart';
 import 'package:votestrategy/utlis/helper_widgets/add_height.dart';
-
 import '../../../../constant/design_const.dart';
-import '../../../../generic_widgets/button/custom_toggled_button.dart';
+import '../../../../controller/auth_controller.dart';
 import '../../../../generic_widgets/image/app_asset_image.dart';
 import '../../../../generic_widgets/textfield/custom_text_field.dart';
 import '../../../../services/app_images.dart';
@@ -182,7 +181,12 @@ class _SecuritySettingScreenState extends State<SecuritySettingScreen> {
                     },
                   ),
                   AddHeight(0.04),
-                  CustomButton(title: 'Logout', onTap: () {}),
+                  CustomButton(
+                    title: 'Logout', 
+                    onTap: () async{
+                      await AuthController.logOut();
+                    }
+                    ),
                   AddHeight(0.04),
                 ],
               );

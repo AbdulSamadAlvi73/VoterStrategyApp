@@ -1,17 +1,16 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:votestrategy/routing/app_navigator.dart';
-
 import '../controller/meeting_data_controller.dart';
 
 class CreateMeetingProvider extends GetxController {
-// init Controller
+  // init Controller
   MeetingDataController _controller = MeetingDataController();
 
   final List locations = ['Apple', 'Banana', 'Mango', 'Orange'];
   Object? _selectedLocation;
   Object? get selectedLocation => _selectedLocation;
 
-  onChangedLocation(Object? value){
+  onChangedLocation(Object? value) {
     _selectedLocation = value;
     update();
   }
@@ -20,17 +19,42 @@ class CreateMeetingProvider extends GetxController {
   Object? _selectedMeetingType;
   Object? get selectedMeetingType => _selectedMeetingType;
 
-  onChangedMeetingType(Object? value){
+  onChangedMeetingType(Object? value) {
     _selectedMeetingType = value;
     update();
-  } 
+  }
 
   DateTime? _selectedDate;
   DateTime? get selectedDate => _selectedDate;
- 
-  onChangedDate(DateTime? value){
-    _selectedDate = value;
+  DateTime initialDate = DateTime.now();
+
+  onChangedDate(BuildContext context) async {
+    var newDate = await showDatePicker(
+      context: context,
+      initialDate: selectedDate ?? initialDate,
+      firstDate: initialDate,
+      lastDate: DateTime(initialDate.year, initialDate.month + 2, initialDate.day),
+    );
+
+    if(newDate == null) return;
+
+    print(newDate);
+     _selectedDate = newDate;
+
     update();
-    AppNavigation.goBack();
-  }  
+  }
+
+  TimeOfDay? _selectedTime;
+  TimeOfDay? get selectedTime => _selectedTime;
+  TimeOfDay initialTime = TimeOfDay.now();
+
+  onChangedTime(BuildContext context) async {
+    var newTime = await showTimePicker(context: context, initialTime: selectedTime ?? initialTime);
+
+    if(newTime == null) return;
+
+     _selectedTime = newTime;
+
+    update();
+  }
 }

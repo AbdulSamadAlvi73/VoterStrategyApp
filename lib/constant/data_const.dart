@@ -39,7 +39,11 @@ class DataConst {
   static const double kOnlineOfflineButtonWidth = 80;
 
 // appStroges keys
-  static const String khighAccessUserSignInKey = 'highAccessUserSignInKey';
+  static const String id = "id";
+  static const String email = "email";
+  static const String userRole = 'userRole';
+  static const String password = "password";
+  static const String username = "username";
+  static const String jWToken = 'storageJWToken';
   static const String kSelectedLanuageKey = 'SelectedLanuageKey';
-
 }

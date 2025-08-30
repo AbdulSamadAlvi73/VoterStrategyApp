@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:votestrategy/generic_widgets/screen_widgets/screen_padding.dart';
-import 'package:votestrategy/provider/setting_provider.dart';
-
 import '../../../../../constant/design_const.dart';
 import '../../../../../provider/notification_setting_provider.dart';
 import 'widget/higher_access_notification_setting_screen.dart';

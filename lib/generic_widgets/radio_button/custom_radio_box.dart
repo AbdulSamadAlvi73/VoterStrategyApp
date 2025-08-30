@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:votestrategy/constant/design_const.dart';
 import 'package:votestrategy/utlis/screen_helper.dart';
 
+// ignore: must_be_immutable
 class CustomRadioBox extends StatefulWidget {
   bool value;
-  String title;
-  TextStyle? style;
-  VoidCallback? onTap;
+  final String title;
+  final TextStyle? style;
+  final VoidCallback? onTap;
   final bool isUsedInHorizontal;
   CustomRadioBox({
     super.key,

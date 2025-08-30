@@ -109,7 +109,7 @@ class VoterDetailBox extends StatelessWidget {
       subtitle:
           isStatus
               ? Text(
-                title,
+                subTitle,
                 style: Theme.of(context).textTheme.displayMedium!.copyWith(
                   fontWeight: FontWeight.w600,
                   fontSize: 16,
@@ -117,7 +117,7 @@ class VoterDetailBox extends StatelessWidget {
                 ),
               )
               : Text(
-                title,
+                subTitle,
                 style: Theme.of(context).textTheme.displayMedium!.copyWith(
                   fontWeight: FontWeight.w500,
                   fontSize: 16,

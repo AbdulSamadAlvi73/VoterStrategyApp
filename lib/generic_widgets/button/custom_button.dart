@@ -4,13 +4,14 @@ import 'package:votestrategy/constant/design_const.dart';
 import 'package:votestrategy/utlis/screen_helper.dart';
 
 class CustomButton extends StatefulWidget {
-  String title;
-  Color color;
-  VoidCallback onTap;
-  bool isCancle;
-  double setWidth;
-  TextStyle? style;
-  CustomButton({
+  final String title;
+  final Color color;
+  final VoidCallback onTap;
+  final bool isCancle;
+  final double setWidth;
+  final TextStyle? style;
+  
+  const CustomButton({
     super.key,
     required this.title,
     this.style,

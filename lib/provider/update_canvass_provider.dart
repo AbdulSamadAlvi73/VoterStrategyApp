@@ -1,16 +1,27 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:votestrategy/routing/app_navigator.dart';
 
 class UpdateCanvassProvider extends GetxController {
   final ImagePicker _picker = ImagePicker();
+
   DateTime? _selectedDate;
   DateTime? get selectedDate => _selectedDate;
- 
-  onChangedDate(DateTime? value){
-    _selectedDate = value;
+  DateTime initialDate = DateTime.now();
+
+  onChangedDate(BuildContext context) async {
+    var newDate = await showDatePicker(
+      context: context,
+      initialDate: selectedDate ?? initialDate,
+      firstDate: initialDate,
+      lastDate: DateTime(initialDate.year, initialDate.month + 2, initialDate.day),
+    );
+
+    if(newDate == null) return;
+
+     _selectedDate = newDate;
+
     update();
-    AppNavigation.goBack();
   }
 
   List<String> status = ['Pending', 'In Progress', 'Completed'];
