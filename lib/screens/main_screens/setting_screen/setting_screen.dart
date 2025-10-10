@@ -7,7 +7,7 @@ import 'package:votestrategy/provider/setting_provider.dart';
 import 'package:votestrategy/routing/app_navigator.dart';
 import 'package:votestrategy/routing/app_route_names.dart';
 import 'package:votestrategy/screens/main_screens/setting_screen/widget/tile_box.dart';
-import 'package:votestrategy/services/app_images.dart';
+import 'package:votestrategy/services/image_service/app_images.dart';
 import 'package:votestrategy/utlis/helper_widgets/add_height.dart';
 
 class SettingScreen extends StatefulWidget {

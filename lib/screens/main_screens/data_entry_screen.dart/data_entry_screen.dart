@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import '../../../constant/data_const.dart';
 import '../../../constant/design_const.dart';
-import 'package:votestrategy/services/app_images.dart';
+import 'package:votestrategy/services/image_service/app_images.dart';
 import 'package:votestrategy/utlis/helper_functions.dart';
 import 'package:votestrategy/utlis/helper_widgets/add_height.dart';
 import '../../../generic_widgets/textfield/custom_text_field.dart';

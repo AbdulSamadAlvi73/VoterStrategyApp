@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:toastification/toastification.dart';
+import 'package:votestrategy/controller/profile_controller.dart';
 import 'package:votestrategy/generic_widgets/button/custom_button.dart';
 import 'package:votestrategy/generic_widgets/screen_widgets/screen_padding.dart';
 import 'package:votestrategy/provider/setting_provider.dart';
+import 'package:votestrategy/utlis/helper_functions.dart';
 import 'package:votestrategy/utlis/helper_widgets/add_height.dart';
 import '../../../../constant/design_const.dart';
 import '../../../../controller/auth_controller.dart';
 import '../../../../generic_widgets/image/app_asset_image.dart';
 import '../../../../generic_widgets/textfield/custom_text_field.dart';
-import '../../../../services/app_images.dart';
+import '../../../../services/image_service/app_images.dart';
 
 class SecuritySettingScreen extends StatefulWidget {
   const SecuritySettingScreen({super.key});
@@ -18,6 +21,10 @@ class SecuritySettingScreen extends StatefulWidget {
 }
 
 class _SecuritySettingScreenState extends State<SecuritySettingScreen> {
+    TextEditingController currentPassword = TextEditingController();
+    TextEditingController newPassword = TextEditingController();
+    TextEditingController confirmPassword = TextEditingController();
+    final _newPasswordkey = GlobalKey<FormState>();
   @override
   void initState() {
     // TODO: implement initState
@@ -34,9 +41,7 @@ class _SecuritySettingScreenState extends State<SecuritySettingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    TextEditingController currentPassword = TextEditingController();
-    TextEditingController newPassword = TextEditingController();
-    TextEditingController confirmPassword = TextEditingController();
+
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -66,6 +71,8 @@ class _SecuritySettingScreenState extends State<SecuritySettingScreen> {
                   ),
                   AddHeight(0.02),
                   CustomTextField(
+                    isRequired: true,
+                    isPassword: true,
                     label: 'Current Password',
                     labelstyle: Theme.of(context).textTheme.displayMedium!
                         .copyWith(fontSize: 16, fontWeight: FontWeight.w400),
@@ -80,22 +87,29 @@ class _SecuritySettingScreenState extends State<SecuritySettingScreen> {
                     textEditingController: currentPassword,
                   ),
                   AddHeight(0.02),
-                  CustomTextField(
-                    label: 'New Password',
-                    labelstyle: Theme.of(context).textTheme.displayMedium!
-                        .copyWith(fontSize: 16, fontWeight: FontWeight.w400),
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide(
-                        width: 1,
-                        color: Color(0xffCCCCCC),
+                  Form(
+                    key: _newPasswordkey,
+                    child: CustomTextField(
+                      isRequired: true,
+                      isPassword: true,
+                      label: 'New Password',
+                      labelstyle: Theme.of(context).textTheme.displayMedium!
+                          .copyWith(fontSize: 16, fontWeight: FontWeight.w400),
+                      border: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          width: 1,
+                          color: Color(0xffCCCCCC),
+                        ),
+                        borderRadius: BorderRadius.circular(10),
                       ),
-                      borderRadius: BorderRadius.circular(10),
+                      textInputType: TextInputType.text,
+                      textEditingController: newPassword,
                     ),
-                    textInputType: TextInputType.text,
-                    textEditingController: newPassword,
                   ),
                   AddHeight(0.02),
                   CustomTextField(
+                    isRequired: true,
+                    isPassword: true,
                     label: 'Confirm Password',
                     labelstyle: Theme.of(context).textTheme.displayMedium!
                         .copyWith(fontSize: 16, fontWeight: FontWeight.w400),
@@ -108,6 +122,49 @@ class _SecuritySettingScreenState extends State<SecuritySettingScreen> {
                     ),
                     textInputType: TextInputType.text,
                     textEditingController: confirmPassword,
+                  ),
+                  AddHeight(0.02),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: CustomButton(
+                      setWidth: 0.4,
+                      title: 'Change password',
+                      onTap: () async {
+                        if (currentPassword.text.isEmpty) {
+                          HelperFunctions.showNotification(
+                            "The current password field is required.",
+                            type: ToastificationType.error,
+                          );
+                          return;
+                        }
+                        print(_newPasswordkey.currentState!.validate());
+                        if(!_newPasswordkey.currentState!.validate()){
+                          return;
+                        }
+
+                        if (newPassword.text.isEmpty) {
+                          HelperFunctions.showNotification(
+                            "The new password field is required.",
+                            type: ToastificationType.error,
+                          );
+                          return;
+                        }
+
+                        if (confirmPassword.text != newPassword.text) {
+                          HelperFunctions.showNotification(
+                            "New password and Confrim password not match",
+                            type: ToastificationType.error,
+                          );
+                          return;
+                        }
+
+                        await ProfileController.updatePassword(
+                          currentPassword: currentPassword.text,
+                          newPassword: newPassword.text,
+                          confrimPassword: confirmPassword.text,
+                        );
+                      },
+                    ),
                   ),
                   AddHeight(0.02),
                   Text(
@@ -132,7 +189,7 @@ class _SecuritySettingScreenState extends State<SecuritySettingScreen> {
                             color: Color(0xffE8EDF5),
                           ),
                           child: AppAssetImage(
-                            imagePath: AppImages.phoneIconImage
+                            imagePath: AppImages.phoneIconImage,
                           ),
                         ),
                         title: Text(
@@ -182,11 +239,11 @@ class _SecuritySettingScreenState extends State<SecuritySettingScreen> {
                   ),
                   AddHeight(0.04),
                   CustomButton(
-                    title: 'Logout', 
-                    onTap: () async{
+                    title: 'Logout',
+                    onTap: () async {
                       await AuthController.logOut();
-                    }
-                    ),
+                    },
+                  ),
                   AddHeight(0.04),
                 ],
               );

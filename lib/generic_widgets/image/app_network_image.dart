@@ -2,7 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../services/api_links.dart';
-import '../../services/app_images.dart';
+import '../../services/image_service/app_images.dart';
 import 'app_asset_image.dart';
 
 class AppNetworkImage extends StatelessWidget {

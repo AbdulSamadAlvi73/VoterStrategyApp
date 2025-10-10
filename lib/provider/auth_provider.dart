@@ -13,6 +13,7 @@ import 'package:votestrategy/models/auth_model/regsiter_model.dart';
 import 'package:votestrategy/models/auth_model/reset_password_model.dart';
 import 'package:votestrategy/routing/app_navigator.dart';
 import 'package:votestrategy/routing/app_route_names.dart';
+import 'package:votestrategy/services/api_links.dart';
 import 'package:votestrategy/utlis/app_storage.dart';
 import 'package:votestrategy/utlis/helper_functions.dart';
 
@@ -40,15 +41,26 @@ class AuthProvider extends GetxController {
         passwordController.text,
       );
       if (loginModel.success) {
-        await AppStorage.storeUserData(loginModel, password: passwordController.text);
+        await AppStorage.storeUserData(
+          loginModel,
+          password: passwordController.text,
+        );
         HelperFunctions.showNotification(
           loginModel.message,
           type: ToastificationType.success,
         );
-        if (loginModel.role == EnumOfAccessRole.voter.name) {
+        if (loginModel.role == EnumOfAccessRole.VOTER.name.toLowerCase()) {
+          ApiLinks.setUrlAccodingToRoll(EnumOfAccessRole.VOTER);
           AppNavigation.pushReplacementTo(
             AppRoutesNames.mainScreen,
             arguments: MainScreenArg(isUserHaveHighAccess: false),
+          );
+        } else if (loginModel.role ==
+            EnumOfAccessRole.CANVAS.name.toLowerCase()) {
+          ApiLinks.setUrlAccodingToRoll(EnumOfAccessRole.CANVAS);
+          AppNavigation.pushReplacementTo(
+            AppRoutesNames.mainScreen,
+            arguments: MainScreenArg(isUserHaveHighAccess: true),
           );
         } else {
           AppNavigation.pushReplacementTo(

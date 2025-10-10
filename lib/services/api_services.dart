@@ -26,7 +26,7 @@ class ApiService {
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
-          'Authorization': 'Bearer $jwt'
+          'Authorization': 'Bearer $jwt',
         },
       );
     } on HttpException {
@@ -54,16 +54,20 @@ class ApiService {
     return _returnResponse(response);
   }
 
-  static Future<dynamic> apiPostRequest(String endPoint, dynamic requestBody) async {
+  static Future<dynamic> apiPostRequest(
+    String endPoint,
+    dynamic requestBody, {
+    bool isUseForLogout = false,
+  }) async {
     dynamic response;
     final token = await AppStorage.getValue(DataConst.jWToken);
     try {
       response = await client.post(
-        Uri.parse(ApiLinks.baseURL + endPoint),
+        Uri.parse(isUseForLogout ? endPoint : ApiLinks.baseURL + endPoint),
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
-          'Authorization': 'Bearer $token'
+          'Authorization': 'Bearer $token',
         },
         body: requestBody,
         // encoding: encoding,
@@ -76,7 +80,9 @@ class ApiService {
   }
 
   static Future<dynamic> apiPutRequest(
-      String endPoint, dynamic requestBody) async {
+    String endPoint,
+    dynamic requestBody,
+  ) async {
     dynamic response;
     try {
       final token = await AppStorage.getValue(DataConst.jWToken);
@@ -86,7 +92,7 @@ class ApiService {
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
-          'Authorization': 'Bearer $token'
+          'Authorization': 'Bearer $token',
         },
       );
     } on SocketException {
@@ -97,7 +103,9 @@ class ApiService {
   }
 
   static Future<dynamic> apiPatchRequest(
-      String endPoint, dynamic requestBody) async {
+    String endPoint,
+    dynamic requestBody,
+  ) async {
     dynamic response;
     try {
       final token = await AppStorage.getValue(DataConst.jWToken);
@@ -106,7 +114,7 @@ class ApiService {
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
-          'Authorization': 'Bearer $token'
+          'Authorization': 'Bearer $token',
         },
         body: requestBody,
       );
@@ -128,7 +136,7 @@ class ApiService {
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
-          'Authorization': 'Bearer $token'
+          'Authorization': 'Bearer $token',
         },
       );
     } on SocketException {
@@ -138,25 +146,29 @@ class ApiService {
     return _returnResponse(response);
   }
 
-  static Future<dynamic> postMultipart(
-      {required String endPoint,
-      required List<Map<String, String>> files,
-      required Map<String, String> additionalFields}) async {
+  static Future<dynamic> postMultipart({
+    required String endPoint,
+    required List<Map<String, String>> files,
+    required Map<String, String> additionalFields,
+  }) async {
     final token = await AppStorage.getValue(DataConst.jWToken);
     var request = http.MultipartRequest(
-      'POST',
-      Uri.parse(ApiLinks.baseURL + endPoint),
-    )..headers.addAll({
+        'POST',
+        Uri.parse(ApiLinks.baseURL + endPoint),
+      )
+      ..headers.addAll({
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'Authorization': 'Bearer $token'
+        'Authorization': 'Bearer $token',
       });
     // Add multiple files to the request
     for (var file in files) {
       var fieldName = file['fieldName']!;
       var filePath = file['filePath']!;
-      var multipartFile =
-          await http.MultipartFile.fromPath(fieldName, filePath);
+      var multipartFile = await http.MultipartFile.fromPath(
+        fieldName,
+        filePath,
+      );
       request.files.add(multipartFile);
     }
     additionalFields.forEach((key, value) {
@@ -177,18 +189,28 @@ class ApiService {
     }
   }
 
-  static  dynamic _returnResponse(
+  static dynamic _returnResponse(
     http.Response response,
-  //    {
-  //   // required String endPoint,
-  //   // Method method = Method.GET,
-  //   // dynamic requestBody,
-  // }
+    //    {
+    //   // required String endPoint,
+    //   // Method method = Method.GET,
+    //   // dynamic requestBody,
+    // }
   ) async {
     String? errorMessage;
     try {
       print("Refreshing Token ${response.statusCode}");
       log("responce body ${response.body}");
+      if (response.statusCode == 401) {
+        await AppStorage.cleanData();
+        await Get.deleteAll();
+        HelperFunctions.showNotification(
+          jsonDecode(response.body)['message'],
+          type: ToastificationType.error,
+        );
+        Get.deleteAll();
+        AppNavigation.removeAllRoutes(AppRoutesNames.signinScreen);
+      }
       // if (response.statusCode == 401) {
       //   // final token = await AppStorage.getValue(DataConst.refreshToken);
       //   if (token != null) {

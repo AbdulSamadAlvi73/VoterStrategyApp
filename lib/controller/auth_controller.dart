@@ -129,10 +129,10 @@ class AuthController {
     final password = await AppStorage.getValue(DataConst.password) ?? "";
     try {
       var formData = {"email": email, "password": password};
-
       final apiResponse = await ApiService.apiPostRequest(
         ApiLinks.logout,
         jsonEncode(formData),
+        isUseForLogout: true
       );
 
       print("LogOut responce ${apiResponse}");
@@ -145,6 +145,7 @@ class AuthController {
         );
         await Get.deleteAll();
         await AppStorage.cleanData();
+        ApiLinks.resetUrl();
         AppNavigation.removeAllRoutes(AppRoutesNames.signinScreen);
       } else {
         HelperFunctions.showNotification(

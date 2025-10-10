@@ -8,7 +8,7 @@ import 'package:votestrategy/utlis/helper_functions.dart';
 
 import '../../../../constant/design_const.dart';
 import '../../../../generic_widgets/textfield/custom_text_field.dart';
-import '../../../../services/app_images.dart';
+import '../../../../services/image_service/app_images.dart';
 import '../../../../utlis/helper_widgets/add_height.dart' show AddHeight;
 
 class ConstituencySettingScreen extends StatefulWidget {

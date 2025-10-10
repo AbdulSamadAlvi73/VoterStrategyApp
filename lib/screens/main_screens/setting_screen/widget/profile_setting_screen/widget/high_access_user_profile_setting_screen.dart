@@ -1,34 +1,71 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:votestrategy/controller/profile_controller.dart';
+import 'package:votestrategy/models/profile_model/user_model.dart';
+import 'package:votestrategy/provider/profile_screen_provider.dart';
 
 import '../../../../../../generic_widgets/button/custom_button.dart';
 import '../../../../../../generic_widgets/textfield/custom_text_field.dart';
-import '../../../../../../routing/app_navigator.dart';
-import '../../../../../../services/app_images.dart';
+import '../../../../../../services/image_service/app_images.dart';
+import '../../../../../../utlis/helper_functions.dart';
 import '../../../../../../utlis/helper_widgets/add_height.dart';
 
 class HighAccessUserProfileSettingScreen extends StatelessWidget {
-  const HighAccessUserProfileSettingScreen({super.key});
+  final UserModel model;
+  const HighAccessUserProfileSettingScreen({super.key, required this.model});
 
   @override
   Widget build(BuildContext context) {
-        TextEditingController nameController = TextEditingController();
-    TextEditingController assignedAreaController = TextEditingController();
-    TextEditingController roleController = TextEditingController();
-    TextEditingController numberController = TextEditingController();
-    TextEditingController emailController = TextEditingController();
-    TextEditingController languageController = TextEditingController();
+    TextEditingController nameController = TextEditingController(text: model.username);
+    TextEditingController assignedAreaController = TextEditingController(text: model.constituency.name);
+    TextEditingController roleController = TextEditingController(text: "canvas");
+    TextEditingController numberController = TextEditingController(text: model.phone_number);
+    TextEditingController emailController = TextEditingController(text: model.email);
+    TextEditingController languageController = TextEditingController(text: "english");
+    final get = Get.find<ProfileScreenProvider>();
     return Column(
       children: [
-        Container(
-          height: 200,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            image: DecorationImage(
-              image: AssetImage(AppImages.image),
-              fit: BoxFit.cover,
-            ),
-          ),
+        Obx(() {
+          if(get.profilPhoto.value != null){
+            return GestureDetector(
+              onTap: (){
+                get.takePhotoFromGallery();
+              },
+              child: Container(
+                height: 200,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  image: DecorationImage(
+                    image: FileImage(File(get.profilPhoto.value!.path)),
+                    fit: BoxFit.fill,
+                  ),
+                ),
+              ),
+            );
+          }
+            return GestureDetector(
+              onTap: (){
+                get.takePhotoFromGallery();
+              },
+              child: Container(
+                height: 200,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  image: DecorationImage(
+                    image: 
+                  model.profile_pic.isEmpty
+                      ? AssetImage(AppImages.noImageFound)
+                      : NetworkImage(model.profile_pic),
+                    fit: BoxFit.fill,
+                  ),
+                ),
+              ),
+            );
+          }
         ),
         AddHeight(0.02),
         Text(
@@ -91,6 +128,7 @@ class HighAccessUserProfileSettingScreen extends StatelessWidget {
         ),
         AddHeight(0.02),
         CustomTextField(
+          isReadOnly: true,
           label: 'Language',
           labelstyle: Theme.of(context).textTheme.displayMedium!.copyWith(
             fontSize: 16,
@@ -165,8 +203,19 @@ class HighAccessUserProfileSettingScreen extends StatelessWidget {
           alignment: Alignment.center,
           child: CustomButton(
             title: 'Save Changes',
-            onTap: () {
-              AppNavigation.goBack();
+            onTap: () async{
+              ProfileController.updateProfile(
+               username: nameController.text,
+              email: emailController.text,
+              phoneNumber: numberController.text,
+              constituencyId: model.constituency_id,
+              profilePic:
+                  get.profilPhoto.value != null
+                      ? await HelperFunctions.xFileToBase64(
+                        get.profilPhoto.value!,
+                      )
+                      : model.profile_pic,
+               );
             },
           ),
         ),

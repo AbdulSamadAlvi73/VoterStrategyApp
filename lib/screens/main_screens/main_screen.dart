@@ -10,7 +10,7 @@ import 'package:votestrategy/screens/main_screens/data_entry_screen.dart/data_en
 import 'package:votestrategy/screens/main_screens/metting_screen/meeting_screen.dart';
 import 'package:votestrategy/screens/main_screens/vote_data_screen/vote_data_screen.dart';
 import 'package:votestrategy/screens/main_screens/voter_lookup_screen/voter_lookup_screen.dart';
-import 'package:votestrategy/services/app_images.dart';
+import 'package:votestrategy/services/image_service/app_images.dart';
 import '../../constant/design_const.dart';
 import 'home_screen/home_screen.dart';
 import 'setting_screen/setting_screen.dart';

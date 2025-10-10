@@ -6,7 +6,7 @@ import 'package:votestrategy/generic_widgets/screen_widgets/screen_padding.dart'
 import 'package:votestrategy/screens/main_screens/home_screen/widgets/canvass_chart.dart';
 import 'package:votestrategy/screens/main_screens/home_screen/widgets/home_ongoing_details.dart';
 import 'package:votestrategy/screens/main_screens/home_screen/widgets/voters_chart.dart';
-import 'package:votestrategy/services/app_images.dart';
+import 'package:votestrategy/services/image_service/app_images.dart';
 import 'package:votestrategy/utlis/helper_widgets/add_height.dart';
 import 'package:votestrategy/utlis/screen_helper.dart';
 

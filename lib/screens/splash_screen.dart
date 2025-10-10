@@ -6,7 +6,7 @@ import 'package:votestrategy/constant/design_const.dart';
 import 'package:votestrategy/generic_widgets/image/app_asset_image.dart';
 import 'package:votestrategy/routing/app_navigator.dart';
 import 'package:votestrategy/routing/app_route_names.dart';
-import 'package:votestrategy/services/app_images.dart';
+import 'package:votestrategy/services/image_service/app_images.dart';
 
 import '../arguments/main_screen_arg.dart';
 import '../enum/enum_of_access_role.dart';
@@ -36,7 +36,7 @@ class _SplashScreenState extends State<SplashScreen> {
     log('Token value: $token'); // Debug log
     if (token != null && token.isNotEmpty) {
       final String role = await AppStorage.getValue(DataConst.userRole);
-      if (role == EnumOfAccessRole.voter.name) {
+      if (role == EnumOfAccessRole.VOTER.name.toLowerCase()) {
         AppNavigation.pushReplacementTo(
           AppRoutesNames.mainScreen,
           arguments: MainScreenArg(isUserHaveHighAccess: false),

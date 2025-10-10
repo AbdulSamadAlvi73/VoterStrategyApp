@@ -13,7 +13,7 @@ import 'services/api_links.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await AppStorage.initialize();
-  ApiLinks.init(environment: EnvironmentFlavours.production);
+  await ApiLinks.init(environment: EnvironmentFlavours.production);
   runApp(const MyApp());
 }
 

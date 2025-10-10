@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:votestrategy/generic_widgets/image/app_asset_image.dart';
-import 'package:votestrategy/services/app_images.dart';
+import 'package:votestrategy/services/image_service/app_images.dart';
 import 'package:votestrategy/utlis/helper_widgets/add_height.dart';
 import '../../../../../../provider/activity_logs_provider.dart';
 

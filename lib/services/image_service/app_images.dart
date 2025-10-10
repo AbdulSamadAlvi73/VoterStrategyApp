@@ -72,5 +72,6 @@ class AppImages {
   static final profileImage = _concatPathAndImage('profile_image.svg');
   static final image = _concatPathAndImage('image.jpg');
   static final smsCampaign = _concatPathAndImage('sms_campaign.svg');
+  static final noImageFound = _concatPathAndImage('no_image_found.png');
 
 }
